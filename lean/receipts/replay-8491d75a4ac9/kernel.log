@@ -1,0 +1,12 @@
+2026-12-15T22:17:20+00:00 [build-host] replay-8491d75a4ac9 {0, 1, 2, 3, 4, 5, 6, 7}
+2026-12-15T22:17:20+00:00 driver SHA256 0ee55eb20c4a0c1817f25950aa66fe78f4d52f6e45fb29f76994756cb02ad8df
+2026-12-15T22:17:20+00:00 waiting for successful clean source build
+2026-12-15T22:22:20+00:00 leanexport 8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5
+2026-12-15T22:22:20+00:00 leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+2026-12-15T22:22:21+00:00 source build report SHA256 07f3f1fbcbe254e8e0154c2238656e2d4f23319d344af042d8805d17f9118b45
+2026-12-15T22:22:21+00:00 leanexport Porc.Approximation -- Porc.eventual_failure Porc.finitely_many_PORC Porc.disproof OMA.S_higman_porc_conjecture.not_main Porc.Approx.mem_errors_iff Porc.Approx.theorem25 Porc.Approx.leading_term Porc.Approx.leading_comparison
+2026-12-15T22:23:16+00:00 export bytes 993886523 SHA256 54444b2f08f0c3299dbfa1bc85bbc677da1bab235aca6dfcfeefc1b832b34c88
+2026-12-15T22:23:16+00:00 export metadata {"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"c9afcddf514a6772bd4d649f7cfc04eff0b9f15e","version":"4.36.0-rc1"}}}
+2026-12-15T22:23:16+00:00 leanchecker --from-export Porc.jsonl
+Lean default kernel accepts the solution
+2026-12-15T22:26:49+00:00 KERNEL REPLAY VERIFIED

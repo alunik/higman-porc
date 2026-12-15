@@ -1,0 +1,16 @@
+dd219e4baa2c06c43d6afda30c066018e79e277fe593b361c771bf80d4780c5b  lakefile.toml
+import Lake
+
+open System Lake DSL
+
+package porc where version := v!"0.1.0"
+
+require mathlib from git
+  "https://github.com/leanprover-community/mathlib4.git"@"2cabef97b63d3275776b8b060d802de6a6fa1055"
+
+@[default_target] lean_lib Porc
+
+lean_lib CebotarevDensity where leanOptions :=
+  #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩, ⟨`maxSynthPendingDepth, 3⟩]
+
+lean_lib Paper

@@ -1,0 +1,145 @@
+\section{Methodology and verification}\label{sec:methods}
+
+Could the argument for unitriangular class numbers \cite{N} also
+tell us something about the number of groups? We describe what
+we took from that argument and how the proof changed when we
+formalized it.
+
+\subsection{Starting with the whole count}
+
+In size $36$ we considered unitriangular matrices $1+X$ over $\F_q$
+with six Jordan blocks of length six. We first required $\ker X^2$
+and $\ker X^4$ to be the initial coordinate spaces of dimensions
+$12$ and $24$. The class counts at $q=2,5$ differed modulo three.
+After summing over all positions of the kernels they agreed modulo
+three. In size $40$ we instead began with the full count of
+commuting pairs. The normalized counts $L_{40}(4)$ and $L_{40}(9)$
+of \cite[\S\S1--2]{N} were congruent to $0$ and $3$ modulo five.
+Here the discrepancy survived.
+
+Here too we wanted to impose conditions while retaining access
+to the full sum. For each group we sum the weights of its markings
+up to isomorphism and get one. The mark also acts on the
+Frattini quotient. Even on an
+elementary abelian group the mark can be any invertible matrix,
+possibly without a single eigenvalue in $\F_p$. Suppose two vectors
+in the Frattini quotient have weight $\lambda$. The commutator of
+their lifts, taken in $G'/([G,G'](G')^p)$, lies in the $\lambda^2$-eigenspace.
+A large eigenspace on the generators therefore puts many entries
+of the commutator table in one space.
+In Sections~\ref{sec:sparse}--\ref{sec:eigenspace} we can prescribe
+any $A>0$ and single out one such scalar at a cost of omitting
+at most $p^{2n^3/27-An^2}$ marked groups up to isomorphism,
+once $n$ is sufficiently large and $p>n+1$.
+
+There is a loss of information in this step. At large lengths we
+count one distinguished scalar, whereas the eventual incidence
+conditions involve many different scalars, some absent from the
+generators altogether. We get around this by first recovering
+the coefficients of the extension count. To evaluate the resulting
+formula at small lengths we must keep its zero terms. For instance,
+one may prescribe a kernel larger than the space supplying its
+extension classes. The corresponding Gaussian coefficient vanishes,
+but the individual terms of its expansion need not vanish.
+Section~\ref{sec:single} uses these cancellations to count every
+choice of the distinguished scalar. In the next application we can
+multiply each summand by a function of the multiplicities already
+counted. This is how we pass from one scalar to several.
+
+\subsection{Keeping the power relations}
+
+An earlier argument used the Lazard correspondence and a change of
+coefficient ring to treat groups of different exponents together.
+In formalizing the argument we returned to groups. Consider a
+central extension of an elementary abelian group by a line at an
+odd prime. Besides the commutators of the lifted generators, we
+must record their $p$th powers. A generator of weight $\lambda$
+has power of weight $\lambda$, just as if it had been paired in
+the commutator table with one extra generator of weight one.
+This accounts for the shift $m_a=e_a+[a=1]$ in
+Section~\ref{sec:marked}. It lets the same interpolation treat
+the identity and the other scalars together.
+
+The direct proof also requires a count of the groups omitted
+from the extension formula at any fixed precision. Here we use
+generators and relations in the manner of Sims \cite{Sims}.
+The optimization in Su and Xia \cite[Proposition~3.5]{SX} guided
+the choice of parameters. We need a saving in the exponent of $p$
+larger than any prescribed multiple of $n^2$, with $p$ allowed to
+grow after $n$ is chosen. We give the estimates with this order
+of choices throughout.
+
+\subsection{Contributions and verification}
+
+Nilradical used AI agents in OpenAI Codex to develop
+the argument, carry out experiments, formalize the proof in Lean
+and write and review the paper. The initial search involved fifty
+Astra 6.3 agents. Ten more helped formalize Theorem~\ref{thm:main}
+and ten worked on exposition and review. A further team developed
+and checked the Lean proof of Theorem~\ref{thm:approx}. In seeking a shorter
+Lean proof we found that the subgroup $H$ in Section~\ref{sec:sims}
+could be used a second time. Suppose $H'=G'$ and $H$ has a small
+generating set of size $s$. We record how these $s$ elements act
+on $G'$. Section~\ref{sec:central} then recovers the actions of the
+chosen generators of $G$ from selected commutators modulo the
+subgroup of $Z(G)\cap G'$ killed by $p$.
+
+We tested $3\,600$ instances of the factorization leading to
+\eqref{eq:one-coeff} and $5\,000$ instances in all of the Gaussian
+expansion \eqref{eq:gauss-expand} and a Gaussian convolution used
+in an earlier proof of Theorem~\ref{thm:products}. We used
+rational arithmetic throughout.
+For every odd prime below $500$ we ran the construction in
+Section~\ref{sec:cubic} for every value of its free parameter in
+one fixed frame. The last incidence selected exactly the roots of
+$z^3=2$. We also checked $4\,800$ instances of the finite product
+identity preceding \eqref{eq:one-row} and $10\,125$ instances of
+the cancellation for one weight in the proof of
+\eqref{eq:product-direct}. The programs \texttt{identities.py} and
+\texttt{recovery.py} and their outputs are in the supplementary
+directory \texttt{checks}. The proof uses no table from these
+experiments.
+
+In Lean we count group laws on a set of $p^n$ elements up to
+isomorphism, using the definitions of \href{https://github.com/tushargupta-hy}{\texttt{@tushargupta-hy}}
+\cite{OMA}. The theorem \texttt{Porc.eventual\_failure} in
+\texttt{Porc.lean} proves Theorem~\ref{thm:main}, with a numerator
+and a nonzero denominator in $\Q[X]$. A separate declaration proves
+the literal negation of the proposed PORC statement.
+The file \texttt{Porc/Approximation.lean} proves
+Theorem~\ref{thm:approx} (\texttt{Porc.Approx.theorem25}) and the
+comparison with the leading term of $a_n(p)$.
+
+For the proof of Theorem~\ref{thm:main}, Lean uses the particular
+multiplicities and configuration needed for the cubic. We give
+the recovery of products and incidences in greater generality in
+Theorem~\ref{thm:products} and Proposition~\ref{prop:incidence}.
+
+Some intermediate proofs differ. In Section~\ref{sec:sims} we
+bound the span of the commutators from each pair of blocks of
+generators. The accompanying formalization counts isotropic tuples
+for alternating forms when $s$ is large. We clear two finite products
+in Section~\ref{sec:recovery} and specify a nonsingular minor.
+The Lean development expands the reciprocal products
+and proves full column rank without specifying the rows.
+It also uses labels through degree three and separates monomials
+through degree six. Here degrees two and four suffice, so the
+auxiliary factor $N_{30}(p)$ counts a different set of assignments.
+
+The development has $45\,558$ lines of Lean for this problem.
+From \cite{N} we adapted the common denominator argument and
+reused the lemma that two polynomials agreeing at arbitrarily
+large integers are equal. Here we apply it to the numerator of
+a rational function and the zero polynomial. We used Chris Birkbeck's formalization
+of the Chebotarev density theorem in AINTLIB \cite{B}. Including
+these sources the project has $60\,363$ lines in $181$ files.
+The archive \texttt{higman-porc-lean.zip} includes the version
+pins and verification logs. We used Lean 4.36.0-rc1 and replayed
+the exported proofs and their dependencies in the Lean kernel
+from an empty environment. The only axioms were
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+We thank Chris Birkbeck, the developers of Lean \cite{MU} and the
+mathlib Community \cite{MC} for the proofs and tools used in the
+formalization. We thank the University of Auckland for access to
+computing facilities.

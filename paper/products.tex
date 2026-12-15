@@ -1,0 +1,327 @@
+\section{Products of scalar labels}\label{sec:products}
+
+The histogram records how often each multiplicity occurs. How can we
+tell whether two pairs of eigenvalues have the same product? Recall
+that two central direct factors $E_\lambda$ and $E_\mu$ give
+a commutator coordinate at weight $\lambda\mu$ in the extension count.
+Thus pairs with the same product contribute to the same eigenspace.
+Recall that $\theta_a(L)$ is the dimension of the $a$-eigenspace of
+direct pullback on the ordinary extension space $E(L)$. We shall
+vary the multiplicities independently and read off these coincidences
+from the quadratic terms of an exponent.
+
+Fix $d\ge1$. We use ordered lists $\Lambda=(\lambda_1,\ldots,\lambda_d)$
+of distinct elements of $k^\times$. For a vector $m$ of $d$ nonnegative
+integers we say that a marked group $L$ has multiplicities $m$ at
+$\Lambda$ if
+\[
+ m_{\lambda_i}(L)=m_i\quad(1\le i\le d),\qquad
+ m_a(L)=0\quad(a\notin\{\lambda_1,\ldots,\lambda_d\}).
+\]
+Thus $1$ occurs in the list, at a position of positive multiplicity.
+We do not prescribe its position. Write $|m|=\sum_i m_i$, and use
+the same convention for other arrays of nonnegative integers.
+
+\begin{thm}\label{thm:products}
+Suppose that $a_n$ is admissible for infinitely many $n$. Fix a length
+$n$, a vector $m$ as above and a partition $\pi$ of the pairs
+$(i,j)$ with $1\le i\le j\le d$. Sum $w(L)$ over lists $\Lambda$ and
+isomorphism classes of marked groups $L$ of length $n$ with
+multiplicities $m$ at $\Lambda$. Require that
+\[
+ \lambda_i\lambda_j=\lambda_s\lambda_t
+ \quad\Longleftrightarrow\quad
+ (i,j)\text{ and }(s,t)\text{ belong to the same class of }\pi .
+\]
+For any selection of classes of $\pi$, also prescribe the value of
+$\theta_{\lambda_i\lambda_j}(L)$ on each selected class. The resulting
+sum is admissible.
+\end{thm}
+
+The possibility of using labels with $m_i=0$ will be important.
+In the next section most of the labels serve only to impose product
+equalities.
+
+We shall use one interpolation argument twice, first for quadratic
+exponents and then for linear ones.
+
+\begin{lem}\label{lem:separate-products}
+Let $f_1,\ldots,f_s$ be distinct polynomials over $\Q$ in $d\ge1$
+variables, of degree at most two, with zero constant term and
+integer values on $\N^d$. Let $F_1,\ldots,F_s$ be functions of
+the prime $q$. Fix $H\ge0$. Suppose that
+\[
+                     \sum_{j=1}^s F_j(q)q^{f_j(x)}
+\]
+is admissible for every integral vector $x$ with pairwise distinct
+entries greater than $H$. Then each $F_j$ is admissible.
+\end{lem}
+\begin{proof}
+Take $x_i(t)=t^{3^{i-1}}$ for positive integers $t>\max\{H,1\}$.
+The monomials of degrees one and two become distinct powers of $t$,
+as one sees from the base-three digits of the exponents.
+Thus every difference $f_j(x(t))-f_k(x(t))$ for $j\ne k$
+is a nonconstant polynomial in $t$.
+
+The columns $\big(q^{f_j(x(t))}\big)_t$ are independent over $\Q(q)$.
+Indeed, in a nonzero relation with coefficients $r_j\in\Q(q)$,
+the nonzero terms have degrees at infinity
+$\deg r_j+f_j(x(t))$, where the degree of a rational function
+is the degree of its numerator minus that of its denominator. For large $t$ these degrees are pairwise
+distinct, so the term of largest degree cannot cancel. Finitely
+many rows therefore give an invertible square matrix. Solve on a
+common progression for those rows, excluding the finitely many
+zeros and poles of its determinant and the poles of its inverse.
+\end{proof}
+
+\subsection{The contribution of a matrix}
+
+We assume the hypothesis of Theorem~\ref{thm:products} throughout.
+For a variable vector $x$ of nonnegative integers let
+$\mathcal G_r(\Lambda,x)$ consist of the isomorphism classes of marked
+groups $L$ with multiplicities $x$ at $\Lambda$ and $\ell(D(L))=r$.
+They have length $r+|x|-1$, since the split top has dimension $|x|-1$.
+For fixed $r\ge0$ consider the sum
+\[
+ T_r(x)=\sum_\Lambda\ \sum_{[L]\in\mathcal G_r(\Lambda,x)}w(L).
+\]
+All lists in our sums contain $1$.
+When the $x_i$ are positive and pairwise distinct,
+Theorem~\ref{thm:histogram} gives admissibility of $T_r(x)$.
+Indeed the histogram with entries $x_1,\ldots,x_d$ determines
+a unique ordering of the labels of each group it counts, since
+each prescribed multiplicity occurs once.
+
+For a given list let
+\[
+ \Omega=\{\lambda_i\lambda_j\mid 1\le i\le j\le d\}.
+\]
+It contains each $\lambda_i$ since $1$ is a label. In the exact
+extension count take $C(L)=\prod_{a\in\Omega}C_a(L)$ and $A=L/C(L)$.
+If $c_a=\dim C_a(L)$, then $A$ has the same multiplicities and
+$\ell(D(A))=r-|c|$. Expand \eqref{eq:exact} by \eqref{eq:gauss-expand},
+writing $c_a=b_a+u_a$ in each weight. This gives
+\begin{equation}\label{eq:product-expansion}
+ T_r(x)=
+ \sum_\Lambda\ \sum_{\substack{b,u\\ |b|+|u|\le r}}
+ \sum_{[A]\in\mathcal G_{r-|b|-|u|}(\Lambda,x)}
+ w(A)\sum_Y \Psi_{b,u}(A,Y),
+\end{equation}
+where $b,u$ are arrays on $\Omega$, $Y_a$ runs over the subspaces
+of $C_a(A)$, $y_a=\dim Y_a$, $Y=\prod_aY_a$, and
+\[
+ \Psi_{b,u}(A,Y)=
+ \prod_{a\in\Omega}
+ \mu_{y_a}\frac{q^{b_a\theta_{Y,a}(A)}}{G_{b_a}}\,
+ \frac{\mu_{u_a}q^{-u_a(e_a(A)+b_a)}}{G_{u_a}}.
+\]
+Associate to each term the symmetric matrix
+\begin{equation}\label{eq:product-matrix}
+ P_{ij}=b_{\lambda_i\lambda_j}\qquad(1\le i,j\le d).
+\end{equation}
+Write $K_{r,P}(x)$ for the sum of the terms of
+\eqref{eq:product-expansion} with this matrix. It is a signed sum,
+since we have separated terms of the Gaussian expansion.
+Equal products force equal entries of $P$. The converse can fail,
+since two different products may have the same $b_a$. We shall have
+to isolate the desired partition after recovering these sums.
+We shall give each intended class its own large entry. Splitting
+a class into two distinct products would then charge that entry
+twice against the bound on $|b|$.
+
+\begin{lem}\label{lem:product-matrix}
+For each $r\ge0$, symmetric matrix $P$ of nonnegative integers and
+vector $m$ of nonnegative integers, $K_{r,P}(m)$ is admissible.
+\end{lem}
+\begin{proof}
+Fix $r$ and the vector $m$ at which we shall evaluate the sum.
+We first derive an identity for all nonnegative integral vectors $x$.
+Apply
+Section~\ref{sec:lines} with $\Sigma=\{\lambda_1,\ldots,\lambda_d\}$.
+As $e_a(A)=0$ off $\Sigma$, we have $K(A)=D(A)$. This gives
+\[
+ A=A_0\times\prod_{i=1}^d E_{\lambda_i}^{s_i},
+ \qquad Z_a(A_0)\le D(A_0)\quad(a\in k^\times).
+\]
+Put
+\[
+ t_i=e_{\lambda_i}(A_0),\quad z_i=\dim Z_{\lambda_i}(A_0),\quad
+ \delta_i=[\lambda_i=1],\quad h_i=t_i+\delta_i.
+\]
+Then $s_i=x_i-h_i$. Conversely a core $A_0$ as above with split top
+supported on the labels gives one such $A$ whenever $h_i\le x_i$
+for every $i$. The core is unique up to marked isomorphism. We have
+$D(A)=D(A_0)$ and $C_a(A)=C_a(A_0)$ under the inclusion of the first
+factor, so the choices of $Y$ are independent of $x$.
+
+\subhead{A bound fixed before interpolation.}
+If $A$ occurs as $L/C(L)$, then with $r_0=\ell(D(A))$ we have
+\[
+ \ell(A_0)=r_0+\sum_i t_i\le r_0+2r_0(r_0+1)^2
+\]
+by Lemma~\ref{lem:core}, since $\Omega$ contains all products of two
+members of $\Sigma$. We retain all cores with
+\[
+                 \ell(A_0)\le N=r+2r(r+1)^2+|m|.
+\]
+For every $x$ this restriction preserves $T_r(x)$. If $\ell(A_0)>N$,
+then for each $c$ with $\ell(D(A))+|c|=r$ the entire count in
+\eqref{eq:exact} is zero, so we can omit it before expanding the
+Gaussian coefficients.
+
+The last summand in $N$ serves a different purpose. At $x=m$ every
+$A$ in \eqref{eq:product-expansion} has length at most $r+|m|-1$.
+Thus at this particular vector we retain even the quotients for
+which the exact count vanishes. We can then take the terms for one
+matrix $P$ without needing to prove a separate cancellation at each
+matrix for the omitted cores.
+
+\subhead{The exponents.}
+Multiply $T_r(x)$ by $\prod_iG_{x_i}$. By \eqref{eq:repeat} the weight
+of $A$ becomes $w(A_0)$ times the product over $i$ of
+\begin{equation}\label{eq:product-lines}
+ \frac{G_{x_i}}{G_{s_i}}q^{-s_i(t_i+z_i)}
+ =q^{(2h_i-t_i-z_i)x_i+h_i(t_i+z_i-h_i)}
+   \prod_{\nu=0}^{h_i-1}(1-q^{\nu-x_i}).
+\end{equation}
+Here we used $G_s=q^{s^2}\prod_{\nu=1}^s(1-q^{-\nu})$.
+The right side vanishes for $0\le x_i<h_i$ by the factor with
+$\nu=x_i$.
+
+Regard $x$ and $h$ as arrays on $k^\times$ by extending them by zero
+off the list. By \eqref{eq:height},
+\[
+ \theta_{Y,a}(A)=\theta_{Y,a}(A_0)+M_a(x)-M_a(h).
+\]
+In particular the contribution of the pair counts $M_a(x)$ to
+the exponent in $\Psi_{b,u}$ is
+\[
+ Q_P(x)=\sum_{a\in\Omega} b_aM_a(x)
+ =\sum_{i<j}P_{ij}x_ix_j+\sum_iP_{ii}\binom{x_i}{2}.
+\]
+The remaining dependence on $x$ in that exponent is affine, since
+$\sum_a u_ae_a(A)=\sum_i u_{\lambda_i}(x_i-\delta_i)$.
+We can use these polynomial expressions for every nonnegative $x$.
+Whenever a required $s_i$ would be negative, the right side of
+\eqref{eq:product-lines} makes the whole term zero.
+
+Expanding the products in \eqref{eq:product-lines} now gives
+\begin{equation}\label{eq:product-columns}
+ \Big(\prod_iG_{x_i}\Big) T_r(x)=
+ \sum_{P,\eta} F_{P,\eta}(q)\,q^{Q_P(x)+\eta\cdot x}.
+\end{equation}
+The list of pairs $(P,\eta)$ can be fixed independently of $x$ and $q$.
+Indeed $0\le P_{ij}\le r$ and
+\[
+ \eta_i=2h_i-t_i-z_i-u_{\lambda_i}-d_i,\qquad 0\le d_i\le h_i,
+\]
+where $d_i$ counts the factors from which we took $-q^{\nu-x_i}$.
+Both $t_i$ and $z_i$ are at most $N$. The lists $\Lambda$, cores and
+subspaces in the coefficients can vary with $q$, but for a given
+prime the summation over them is independent of $x$. At this stage
+the $F_{P,\eta}$ are just functions of the prime.
+
+\subhead{Separating the exponents.}
+The quadratic coefficients of $Q_P(x)+\eta\cdot x$ determine $P$,
+and then its linear coefficients determine $\eta$. These polynomials
+have zero constant term and are integer-valued on $\N^d$.
+For pairwise distinct positive entries of $x$ the left side of
+\eqref{eq:product-columns} is admissible. Lemma~\ref{lem:separate-products}
+with $H=0$ therefore gives admissibility of all the $F_{P,\eta}$.
+
+At $x=m$ the bound on the cores omits no
+term, and \eqref{eq:product-lines} excludes every impossible choice
+of $s_i$, even when $m_i=0$. Indeed expanding the line factors
+changes only $\eta$, so the terms needed for each vanishing
+product all occur in the sum for the same $P$. Consequently
+\[
+ K_{r,P}(m)=
+ \frac{\sum_\eta F_{P,\eta}(q)\,q^{Q_P(m)+\eta\cdot m}}
+      {\prod_i G_{m_i}},
+\]
+which proves the lemma.
+\end{proof}
+
+\subsection{Recovering the prescribed products}
+
+\begin{proof}[Proof of Theorem~\ref{thm:products}]
+The sum is empty if $|m|=0$ or $|m|>n+1$. Otherwise put
+$R=n+1-|m|$, the required length of $D(L)$. We shall recover
+\[
+ \mathcal M(v)=
+ \sum_{\Lambda\text{ of pattern }\pi}
+ \ \sum_{[L]\in\mathcal G_R(\Lambda,m)}
+                 w(L)q^{v\cdot\theta(L)},
+\]
+where $\theta(L)$ lists the dimensions at the products indexed
+by the classes of $\pi$.
+
+Let $v=(R+1)z$ for any vector $z$ of pairwise distinct positive
+integers indexed by these classes, and put $r=R+|v|$. For an array
+$\beta$ on the classes put $P(\beta)_{ij}=\beta_\gamma$ if $(i,j)\in\gamma$,
+extending by symmetry. We combine several matrices with factors
+chosen so that \eqref{eq:gauss-expand} gives one Gaussian coefficient
+at each product. The remaining terms will cancel in a sum over flags.
+We claim that
+\begin{equation}\label{eq:product-direct}
+ \mathcal M(v)=
+ \sum_{\substack{i\ge0\\ |i|\le R}}
+    K_{r,P(v+i)}(m)\prod_{\gamma\in\pi}
+           G_{v_\gamma}\gauss{v_\gamma+i_\gamma}{v_\gamma}.
+\end{equation}
+
+Indeed the entries of $v+i$ are still distinct, so equal products
+in $P(v+i)$ must come from the same class. In
+\eqref{eq:product-matrix} each class contributes its entry to $|b|$
+once for every distinct product it contains.
+A second product in any class would make $|b|>|v|+R=r$.
+Thus the pattern is exactly $\pi$, and we may index the actual
+products by its classes.
+
+In \eqref{eq:product-expansion} fix $\Lambda,A,Y$ and $c=b+u$.
+Only $c=v+t$ with $t\ge0$ and $|t|\le R$ can contribute.
+Then $b=v+i$, $u=t-i$, and we sum over $0\le i\le t$
+independently at each product. Suppress the product index and put
+$h=h_{Y,a}(A)$ and $e=e_a(A)$. Since
+$G_v\gauss{v+i}{v}/G_{v+i}=q^{-vi}/G_i$, we have
+\[
+ \begin{aligned}
+ &\sum_{i=0}^t G_v\gauss{v+i}{v}
+   \frac{q^{(v+i)(h-e)}}{G_{v+i}}
+   \frac{\mu_{t-i}q^{-(t-i)(e+v+i)}}{G_{t-i}}\\
+ &\qquad =
+ q^{v(h-e)}q^{-t(e+v)}\gauss{h}{t},
+ \end{aligned}
+\]
+by \eqref{eq:gauss-expand} with $e+v$ in place of $e$.
+The factor $\mu_y$ from the subspace test remains, with $y=y_a$.
+
+Now group by $B=A/Y$ and put $j=t+y$ at each product. We have
+$\ell(D(B))=R-|j|$. By \eqref{eq:inflation},
+$e=e_a(B)$ and $h=H-y$, where $H=\dim H_a(B)$.
+By \eqref{eq:subgroup} the mass of all $A$ with chosen $Y$
+of the given dimensions and quotient $B$ is $w(B)$ times the
+product of $q^{-ye}\gauss{H}{y}$ over the weights.
+All these choices occur, since quotienting by $Y\le D(A)$
+preserves the multiplicities and lowers $\ell(D(A))$ by $|y|$.
+Thus for fixed $B,j$ the factor
+at this weight is
+\[
+ q^{v(\theta_a(B)-j)-je}
+ \sum_{y=0}^{\min(j,H)}\mu_y\gauss{H}{y}\gauss{H-y}{j-y}
+   =q^{v\theta_a(B)}[j=0].
+\]
+Indeed the two Gaussian coefficients count flags of dimensions
+$y,j$ in $k^H$. For each $j$-space the sum of the M\"obius function
+over its subspaces is zero unless $j=0$. If $j>H$ there are no
+flags. Only the zero array $j$ survives, proving
+\eqref{eq:product-direct}.
+
+The right side is admissible by Lemma~\ref{lem:product-matrix}.
+By Lemma~\ref{lem:bounded-data} the possible vectors
+$\tau=\theta(L)$ lie in a fixed finite set independent of $q$.
+Grouping $\mathcal M((R+1)z)$ by $\tau$ gives the distinct linear forms
+$z\mapsto (R+1)z\cdot\tau$. Lemma~\ref{lem:separate-products}
+with $H=0$ recovers the mass for each $\tau$. Summing over the
+unspecified coordinates proves the theorem.
+\end{proof}

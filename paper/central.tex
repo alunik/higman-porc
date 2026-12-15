@@ -1,0 +1,316 @@
+\section{Central elements of the derived group}\label{sec:central}
+
+Take $\eta=10^{-6}$ in Proposition~\ref{prop:balanced}.
+We may now suppose that
+\[
+ d\ge n/2,\qquad |w-d/2|\le\eta d,\qquad \delta\le\eta d.
+\]
+Recall that $W=G'$, $w=\ell(W)$ and $\delta=\ell(\Phi/W)$.
+We shall bound the length of $\Phi/C$, where
+\[
+ C=\Omega_1(Z(G)\cap W),\qquad
+ u=\ell(W/C),\qquad \ell(\Phi/C)=u+\delta.
+\]
+The two summands enter the count in different ways. Even allowing
+every value in $W$ for each of the $N_d=\binom d2$ commutators, we have
+\begin{equation}\label{eq:delta-loss}
+ wN_d\le\frac{wd^2}2\le\frac{2(d+w)^3}{27}
+      =\frac{2(n-\delta)^3}{27}
+      \le\frac{2n^3}{27}-\frac{2\delta n^2}{27}.
+\end{equation}
+To obtain a saving for $u$, we must restrict the commutators enough
+to pay for specifying both the multiplication on $W$ and the actions
+of the generators on $W$.
+
+\subsection{Commutators with given actions}
+
+Choose the basis of $V=G/\Phi$ and its lifts $x_i$ afresh. We can
+arrange that $x_i^p\in W$ for $1\le i\le d_0$, where $d_0=d-\delta$.
+Indeed, writing $\bar G=G/W$ additively, multiplication by $p$ induces a map
+\[
+ V=\bar G/p\bar G\longrightarrow p\bar G/p^2\bar G
+\]
+whose target has dimension at most $\ell(p\bar G)=\delta$. Every vector in
+the kernel has a representative killed by $p$ in $\bar G$. If $pb=p^2b'$,
+take $b-pb'$. Start the basis with $d_0$ independent vectors in this
+kernel and use such representatives for their lifts. Include the
+corresponding $x_i^p$ in the power words of Lemma~\ref{lem:records}.
+
+We shall give a few rows of the commutator table in full. The
+equations from three generators will then restrict the entries of
+a large remaining square.
+
+\begin{lem}\label{lem:fixed-actions}
+Fix the law on $W$, the conjugations $A_i$ of $W$ by all $x_i$ and
+the elements $x_i^p\in W$ for $i\le d_0$. For any integer
+$0\le m\le\min(u,d_0)$ the number of possible arrays
+$(c_{ij})_{i<j}$ is at most
+\begin{equation}\label{eq:fixed-actions}
+                         p^{wN_d-mN_{d_0-m}} .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Start with $S=Z(W)$. While $\ell(S)>w-m$ and some $A_i$ moves an
+element of $S$, select row $i$ and replace $S$ by its subgroup
+fixed by $A_i$. Each step lowers $\ell(S)$ by at least one, so we
+select at most $m$ rows. The choices depend only on the given data.
+
+Choose $d_0-m$ unselected indices among $1,\ldots,d_0$. Record all
+commutators except those between these indices. Consider two
+realizations agreeing on the recorded entries. Every difference
+lies in $Z(W)$, since the corresponding inner automorphism of
+$W$ is prescribed. The differences on the omitted pairs are fixed
+by $A_i$ for each selected row $i$ by \eqref{eq:commdiff}. Thus
+they lie in the final subgroup $S$.
+
+If $\ell(S)\le w-m$, each omitted pair needs at most $w-m$
+parameters. Otherwise every $A_i$ fixes $S$ pointwise, so
+$S\le Z(G)$. On each omitted pair $i<j$ we have
+\[
+ A_i^{p-1}(c_{ij})\cdots A_i(c_{ij})c_{ij}
+          =[x_i^p,x_j]=x_i^p A_j(x_i^p)^{-1}.
+\]
+Replacing $c_{ij}$ by $c_{ij}z$ with $z\in S$ multiplies the left
+side by $z^p$ and leaves the right side fixed. Thus every difference
+lies in $C$, of length $w-u\le w-m$. In either case we save
+$m$ parameters on each of the $N_{d_0-m}$ omitted pairs.
+\end{proof}
+
+\subsection{Recovering all the actions}
+
+The count in Section~\ref{sec:sims} gives more than the restrictions
+on $d,w,\delta$. In the range \eqref{eq:balanced} we have
+$w\le0.501d$, so \eqref{eq:sims} is at most
+\[
+                     wd^2/2-sd^2/3 .
+\]
+If $s>d/100$, this gives a cubic saving even after the
+$O(n^{8/3})$ error, since $d\ge n/2$. We may therefore assume
+$s\le d/100$. We now count these groups afresh.
+
+By Section~\ref{sec:sims} there are $s$ elements $y_1,\ldots,y_s$
+generating a subgroup $H$ with $H'=W$. We use them to determine
+all the $A_i$ from a short list of data. The $y_j$ need not occur
+among the $x_i$, which we chose to control the powers.
+
+Take the series in $W$ through $C=W_{u+1}$. Give the law of $W$
+at a cost of at most $wu^2/2+O(n^2)$ by \eqref{eq:law}. Next give
+the actions $A_{y_j}$ on $W$. They fix $C$ pointwise, so their
+values on the first $u$ letters suffice, at a cost of $swu$.
+Put $r_{ij}=[x_i,y_j]$ and $v_{j\ell}=[y_j,y_\ell]$ in $W$.
+Record only their cosets modulo $C$, at a cost of at most
+$(ds+s^2)u$ parameters.
+
+Fix $i$ and put $r=r_{ij}$, $t=r_{i\ell}$ and $v=v_{j\ell}$.
+By \eqref{eq:collect},
+\[
+ A_i(v)v^{-1}=r A_{y_j}(t)v A_{y_\ell}(r)^{-1}t^{-1}v^{-1}.
+\]
+The right side is unchanged if we multiply any of $r,t,v$ by an
+element of $C$, since $C$ is central in $G$. The left side is
+constant on $vC$ since $A_i$ fixes $C$ pointwise. Thus any two
+possible actions $A_i$ agree on every representative of each
+recorded coset $v_{j\ell}C$.
+
+Their equalizer in $W$ is invariant under every $A_{y_j}$. Indeed,
+\[
+        A_iA_{y_j}=A_{r_{ij}}A_{y_j}A_i,
+\]
+and $A_{r_{ij}}$ depends only on $r_{ij}C$. Invariance under the
+inverses follows by finiteness. In either realization the equalizer
+therefore contains the normal closure in $H$ of the $v_{j\ell}$.
+This is $H'=W$, proving uniqueness.
+
+We now choose $m=\lfloor 2u/3\rfloor$. Since $u\le w\le0.501d$
+and $d_0=d-\delta$, we have $d_0-m\ge0.665d$. Thus
+\[
+       mN_{d_0-m}\ \ge\
+       \frac{0.665^2}{3}d^2u-O(n^2)
+                         \ \ge\ 0.147d^2u-O(n^2).
+\]
+Up to $O(n^2)$, this pays for the data just recorded, since
+\[
+ \tfrac12wu^2+swu+(ds+s^2)u
+ \le\big(\tfrac12\cdot0.501^2+0.01\cdot0.501+0.01+0.01^2\big)d^2u
+ <0.141d^2u
+\]
+when $u>0$, and the cost on the left is zero when $u=0$.
+Fix the power data and apply Lemma~\ref{lem:fixed-actions}.
+Including the marked automorphism, we obtain the upper bound
+\[
+                         wN_d-\frac{d^2u}{200}+O(n^2).
+\]
+
+\subsection{The index in the Frattini subgroup}
+
+Let $A>0$ be as in Theorem~\ref{thm:tail}. By \eqref{eq:delta-loss}
+and $d\ge n/2$, the last bound is at most
+\[
+ \frac{2n^3}{27}-\frac1{800}(u+\delta)n^2+O(n^2).
+\]
+The implied constant is absolute. We can include the choices of
+the remaining dimension parameters in this error, since each lies between
+$0$ and $n$ and their number is bounded. The subgroups used in the
+flags are specified by the positions of their first letters.
+We have counted in coordinates adapted to them throughout.
+
+We can therefore choose an integer $R$ depending only on $A$ so that,
+apart from at most $p^{2n^3/27-(A+1)n^2}$ marked classes, we have
+\eqref{eq:balanced} and
+\begin{equation}\label{eq:central-index}
+                  \ell(\Phi/C)=u+\delta\le R .
+\end{equation}
+Indeed, choose $R/800$ larger than $A+2$ plus the constant in the
+error term. The cubic savings outside \eqref{eq:balanced} and for
+$s>d/100$ absorb the same quadratic loss for all sufficiently
+large $n$, with room to sum the three bounds.
+
+\section{A large eigenspace}\label{sec:eigenspace}
+
+Suppose that \eqref{eq:balanced} and \eqref{eq:central-index} hold.
+We now use the marking. Let $P$ and $Q$ be the actions of $g$ on
+$V=G/\Phi$ and $C=\Omega_1(Z(G)\cap G')$, respectively. Both
+sections are characteristic. Put
+\[
+ c=\dim C,\qquad m=\ell(\Phi)=n-d,\qquad h=m-c\le R .
+\]
+We shall fix enough of the group law to ensure that the commutators
+can vary only in $C$. The differences then form an equivariant
+alternating map. This will force $P$ and $Q$ to act as scalars on
+subspaces of bounded codimension, apart from another exceptional set.
+
+\subsection{Comparing two marked groups}
+
+Use the coordinates of Section~\ref{sec:sparse} with $\Phi$ in
+place of $W$. Take a central series of $\Phi$ relative to $G$ with
+the last $c$ letters generating $C$, and let $x_1,\ldots,x_d$ lift a
+basis of $V$. Fix the multiplication on $\Phi$, the actions of the
+$x_i$ on $\Phi$, their $p$th powers and the residues of the
+$c_{ij}$ modulo $C$. Also fix the images of the generators under
+$g$. We give the images of the letters of $\Phi$ by ordered words in
+those letters alone, using only the last $c$ letters for elements of
+$C$. For $g(x_i)$ we give an ordered word in the $x_j$ with exponents
+less than $p$, followed by an ordered word in $\Phi$. Thus $g|_\Phi$,
+$P$ and $Q$ are fixed before choosing the remaining commutator entries.
+
+For fixed dimensions these data require at most
+\[
+ m^2+m\binom h2+dhm+dm+hN_d+n^2
+\]
+scalar parameters. The first two terms give powers and commutators in
+$\Phi$ by Lemma~\ref{lem:records}. In giving the conjugations we can
+omit the $c$ letters fixed pointwise, and each commutator residue has
+$p^h$ choices. The final term allows $n$ coordinates for the image
+of each of the $n$ generators.
+Including the choices of dimensions, the number of possibilities is
+at most $p^{H_Rn^2}$ for a constant $H_R$ depending only on $R$.
+
+For each residue in $\Phi/C$ choose one representative in $\Phi$.
+The remaining entries of the $c_{ij}$ then form an array in $C^{N_d}$.
+With these entries given, Lemma~\ref{lem:records} determines the
+marked group up to isomorphism.
+
+\begin{lem}\label{lem:equivariant-difference}
+For any two realizations of the fixed data, the difference of their
+arrays gives the values on basis pairs of an alternating bilinear
+map $\xi\colon V\times V\to C$ satisfying
+\begin{equation}\label{eq:equivariant-difference}
+                \xi(Pv,Pv')=Q\xi(v,v')\qquad(v,v'\in V).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write the second realization with tildes and identify the two
+Frattini subgroups by their common law. In $G\times\widetilde G$
+take the subgroup
+\[
+ J=\big\langle \Delta\Phi,\ 1\times C,\
+          X_i=(x_i,\widetilde x_i)\ (1\le i\le d)\big\rangle .
+\]
+The $X_i$ normalize the diagonal $\Delta\Phi$ since their actions on
+$\Phi$ agree. Thus $\Delta\Phi$ is normal in $J$, and $1\times C$
+maps injectively into the centre of $J/\Delta\Phi$. Identify its
+image with $C$. The $X_i$ have $p$th powers in $\Delta\Phi$ and
+\[
+ [X_i,X_j]=(c_{ij},c_{ij})
+                 (1,c_{ij}^{-1}\widetilde c_{ij}) .
+\]
+The second factor lies in $1\times C$ and is precisely the difference
+of the two entries. Consequently $(J/\Delta\Phi)/C$ is elementary
+abelian on at most $d$ generators. Projection to the first group
+maps it onto $V$, and so identifies it with $V$.
+
+Commutation in $J/\Delta\Phi$ now gives the required alternating
+bilinear map on $V$, since the commutators lie in the central
+elementary abelian subgroup $C$. The automorphism
+$g\times\widetilde g$ preserves $\Delta\Phi$ by the fixed restriction
+to $\Phi$. It also preserves $1\times C$ and takes every $X_i$ to a
+word in the $X_j$ followed by an element of $\Delta\Phi$, by the
+recorded images. It therefore preserves $J$ and acts on the two
+sections as $P$ and $Q$. Equivariance of commutation proves
+\eqref{eq:equivariant-difference}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:tail}]
+Compare the arrays with any one realization of the fixed data.
+By Lemma~\ref{lem:equivariant-difference} it suffices to count
+solutions of \eqref{eq:equivariant-difference}. All alternating maps
+together have dimension $cN_d$, where $cN_d\le wN_d\le 2n^3/27$.
+Put $L=A+H_R+2$ and take integers $M\ge20L$ and $J_0\ge64L$.
+We seek a saving of $Ln^2$ in this dimension unless
+\eqref{eq:large} holds with
+\[
+                         B=2M+R+J_0 .
+\]
+For all sufficiently large $n$ we have
+\[
+                c\ge n/5,\qquad d-2M>n/2 .
+\]
+Indeed $c\ge w-R\ge0.499d-R$ and
+$n=d+w+\delta\le(3/2+2\eta)d$.
+
+Suppose first that $V$ contains $M$ vectors $v_i$ for which the
+$2M$ vectors $v_i,Pv_i$ are independent. Complete them to a basis
+with vectors $z_1,\ldots,z_{d-2M}$. The equations
+\[
+             \xi(Pv_i,z_j)=Q\xi(v_i,P^{-1}z_j)
+\]
+determine all $M(d-2M)$ entries on the left from the other entries.
+Indeed every basis pair occurring on the right contains a $v_i$.
+This saves $cM(d-2M)\ge Ln^2$ scalar parameters.
+
+Otherwise take a maximal independent list of pairs $v_i,Pv_i$ and
+let $U$ be their span. For each $v\notin U$, maximality gives
+$Pv\in kv+U$. If $y\in U$, applying this to both $v$ and $v+y$
+shows that $Py$ modulo $U$ lies on the line generated by $v+U$.
+It lies on every such line, so $Py\in U$ since $\dim(V/U)\ge2$.
+The induced automorphism on $V/U$ preserves every line. Applying it
+to sums of basis vectors shows that it is a scalar
+$\lambda\in k^\times$. In particular
+\[
+ \rank(P-\lambda)\le\dim U\le 2M,\qquad
+ e_\lambda=d-\rank(P-\lambda)\ge d-2M>n/2 .
+\]
+
+Put $j=\rank(Q-\lambda^2)$. On pairs from $\ker(P-\lambda)$,
+\eqref{eq:equivariant-difference} requires $\xi$ to take values in
+$\ker(Q-\lambda^2)$. Extending a basis of $\ker(P-\lambda)$ to $V$
+gives a saving of at least $j\binom{d-2M}2$. This is at least
+$Ln^2$ if $j>J_0$, since $\binom{d-2M}2\ge n^2/64$ for large $n$.
+If $j\le J_0$, then $\ker(Q-\lambda^2)\le C_{\lambda^2}$ because
+$C\le\Phi\le D$. Hence
+\[
+ \begin{aligned}
+ r_\lambda
+  &=n-e_\lambda-\dim C_{\lambda^2}\\
+  &\le n-(d-2M)-(c-j)=2M+h+j\le B .
+ \end{aligned}
+\]
+
+Thus for groups failing \eqref{eq:large} the number of possibilities
+under \eqref{eq:balanced} and \eqref{eq:central-index} is at most
+$p^{2n^3/27+(H_R-L)n^2}$. Adding the exceptional classes of
+Section~\ref{sec:central} gives at most $p^{2n^3/27-An^2}$ classes
+for all large $n$, uniformly for $p>n+1$. Each has weight at most one.
+\end{proof}

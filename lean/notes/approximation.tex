@@ -1,0 +1,138 @@
+\section{How well can a polynomial approximate the count?}\label{sec:approx}
+
+We can say more about the failure in Theorem~\ref{thm:main}. For each
+$n$ we may choose both a polynomial and a progression to make the
+error as small as possible. Let $E_n$ be the infimum of the real
+numbers $t$ for which there exist $P\in\Q[X]$ and $M\ge1$ such that
+\[
+ a_n(p)=P(p)+O(p^t)
+ \qquad\text{as }p\to\infty\text{ through primes }p\equiv1\pmod M .
+\]
+Both $P$ and $M$ may depend on $t$. The infimum can be $-\infty$
+for small $n$. We do not assume it is attained.
+
+\begin{thm}\label{thm:approx}
+For all sufficiently large $n$, the exponent $E_n$ is given by
+a real cubic polynomial in $n$ on each residue class modulo three.
+The least possible period is three. For some positive integer $J$
+the three polynomials have the same first two terms,
+\[
+                 E_n=\frac{2n^3}{27}-\frac{2J+4}{9}n^2+O(n).
+\]
+\end{thm}
+
+The integer $J$ has a counting interpretation. In
+Proposition~\ref{prop:one-mark} take $F=1$ and increase $R$ from zero.
+We shall see that $J$ is the first index for which some coefficient
+of $\mathcal C_R^1$ fails to be admissible. We do not know its value.
+
+\begin{proof}
+For a polynomially bounded function $f$ of the prime $q$, write $d(f)$
+for the infimum above with $f$ in place of $a_n$ and with rational
+functions over $\Q$ allowed in place of polynomials. The value
+$-\infty$ is allowed. Taking a common multiple of two moduli gives
+\[
+ d(f+g)\le\max\{d(f),d(g)\}.
+\]
+Indeed we may use any exponent strictly above both infima.
+Equality holds if the two values differ, by subtraction.
+For nonzero $r\in\Q(X)$ we have
+$d(rf)=\deg_\infty(r)+d(f)$, by multiplying approximations first
+by $r$ and then by $1/r$. Here $\deg_\infty$ is the degree of the
+numerator less that of the denominator.
+
+If $f$ is admissible, then $d(f)=-\infty$. Conversely, suppose that
+$Q(q)f(q)$ is integral for all large primes, with $Q$ a nonzero
+polynomial in $\Z[X]$. Then
+\[
+            d(f)<-\deg Q\quad\Longrightarrow\quad f
+                         \text{ is admissible}.
+\]
+Indeed on a suitable progression $Qf$ differs from a rational
+function by $o(1)$. The polynomial part of that function takes values with bounded
+denominator at integers, so eventually agrees with $Qf$ there.
+For $f=a_n$ we may take $Q=1$. In particular $d(a_n)=E_n$ for large
+$n$, since Theorem~\ref{thm:main} gives $d(a_n)\ge0$ and discarding
+the proper part of a rational function costs only $O(q^{-1})$.
+
+If every coefficient of every $\mathcal C_R^1$ were admissible,
+\eqref{eq:one-mark} would give admissibility of every $M_{n,D}^1$.
+Their sum over $D$ is $(q-1)a_n$, contradicting
+Theorem~\ref{thm:main}. Thus $J$ exists. For $R=0$ we must have
+$\delta=1$ and $r=u=0$. By \eqref{eq:one-core} the core is trivial,
+and \eqref{eq:one-coeff} gives $\mathcal C_0^1(X,V)=1-q^{-1}V$.
+Hence $J\ge1$.
+
+Fix $\nu\in\{0,1,2\}$ and put $n=J+3m+\nu$. Subtract from $a_n$
+the terms with $R<J$ in \eqref{eq:one-cut}, and call the remaining
+function $f_m$. The subtracted terms are admissible, so
+$d(f_m)=d(a_n)$. Take the columns of $\mathcal C_J^1$ in
+\eqref{eq:one-row}. Choose $S$ at least as large as every row index
+in Lemma~\ref{lem:one-rank}, then fix $K$ large enough for both that
+lemma and the estimate \eqref{eq:one-expansion}. At least one $A_s$
+with $s\le S$ fails to be admissible. Otherwise the nonsingular
+matrix would give admissibility of every coefficient at $J$.
+
+Let $s_\nu$ be the least such $s$ among \emph{all} the rows up to
+$S$. There are only finitely many nonzero rows for fixed $K$.
+By Proposition~\ref{prop:one-mark} and \eqref{eq:one-row}, a nonzero
+polynomial clears the denominators of $A_{s_\nu}$. Thus
+$\gamma_\nu=d(A_{s_\nu})$ is finite.
+
+We use only the estimate \eqref{eq:one-expansion} from the proof of
+Lemma~\ref{lem:one-expansion}. It follows from \eqref{eq:one-cut}
+and the finite products for every sufficiently large $m$, before
+any assumption of admissibility is used to recover the rows.
+Writing $H_\nu(m)$ for $H(m)$ in Section~\ref{sec:recovery}, we get
+\[
+ q^{s_\nu m}\left(Z_m q^{-H_\nu(m)} f_m-
+                 \sum_{s<s_\nu} A_s q^{-sm}\right)
+       = A_{s_\nu}+O_{m,K}(q^{D_K-m}).
+\]
+For all large $m$ we have $D_K-m<\gamma_\nu$. The error therefore
+leaves the value of $d$ unchanged. The subtracted rows are admissible,
+and $Z_m$ has degree zero at infinity. We conclude that
+\begin{equation}\label{eq:approx}
+             E_{J+3m+\nu}=H_\nu(m)-s_\nu m+\gamma_\nu .
+\end{equation}
+
+Put $x=n-J$. Substitution of $m=(x-\nu)/3$ in \eqref{eq:approx}
+gives, for constants $b_\nu$,
+\[
+ E_n=\frac{2x^3}{27}-\frac{4x^2}{9}
+       -\left(\frac{\nu(\nu+5)}{18}+\frac{s_\nu}{3}\right)x+b_\nu .
+\]
+The linear coefficients for $\nu=0$ and $\nu=2$ differ, since
+$7/9$ is not a multiple of $1/3$. Any period prime to three would
+force these polynomials to agree, as each progression for that
+period meets both classes infinitely often. This proves the theorem.
+\end{proof}
+
+\subhead{The leading term of the count.}
+To compare $E_n$ with the size of $a_n(p)$, take the cutoff zero
+in \eqref{eq:one-cut}. The factor $1-q^{-D-1}$ from
+$\mathcal C_0^1$ removes the term $D=-1$ and cancels the last factor
+of $\varphi_{D+1}$ for $D\ge0$. Thus for $n=3m+\nu$ the sum in
+that estimate is
+\[
+       \sum_{b=0}^n \frac{q^{g_n(b)}}{\varphi_b\varphi_{n-b}},
+       \qquad g_n(b)=bB(n-b)-b^2-(n-b)^2 .
+\]
+The largest exponent occurs at $b=m+1$. Indeed
+\[
+       g_n(b+1)-g_n(b)=\tfrac12(n-b+2)(n+1-3b)-3
+\]
+is positive for $b\le m$ and negative for $m+1\le b<n$ once
+$m\ge3$. Since $g_n(m)=H_\nu(m)$, the error in
+\eqref{eq:one-cut} is of smaller order even than the term at $m$.
+The exponents are integers and each denominator is $1+O_n(q^{-1})$.
+Consequently for each sufficiently large $n$,
+\[
+ a_n(p)=p^{g_n(m+1)}\big(1+O_n(p^{-1})\big)
+             \qquad (p\to\infty).
+\]
+Since $g_n(m+1)=2n^3/27-4n^2/9+O(n)$, the difference between
+the leading exponent and the infimum for polynomial approximation is
+\[
+                    g_n(m+1)-E_n=\frac{2J}{9}n^2+O(n).
+\]

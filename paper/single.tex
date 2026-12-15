@@ -1,0 +1,559 @@
+\section{Choosing one scalar}\label{sec:single}
+
+Recall that $m_a(G)=e_a(G)+[a=1]$. We call the multiset of
+positive values of $m_a(G)$ the \emph{histogram} of $G$. It records
+how often each multiplicity occurs but forgets the scalar to which
+it belongs. Recall that admissibility means agreement with a
+rational function on all sufficiently large primes congruent to one
+modulo some positive integer.
+
+\begin{thm}\label{thm:histogram}
+Suppose that $a_n$ is admissible for infinitely many $n$. For every
+$n\ge0$ and every finite multiset of positive integers, the mass of
+the marked groups $G$ of length $n$ for which the positive values of
+$m_a(G)$, $a\in k^\times$, form this multiset is admissible.
+\end{thm}
+
+As before $q=p$ is an odd prime. We shall use the statistic
+\[
+                 S(G)=\sum_{a\in k^\times}q^{m_a(G)}.
+\]
+Each histogram gives a distinct polynomial in $q$ for $S$,
+since each occurrence of $i>0$ adds $q^i-1$ to $q-1$.
+Fix an integer $l\ge0$ and put
+\[
+          F=S^l,\qquad b_n^F=\sum_{\ell(G)=n}w(G)F(G).
+\]
+Thus $b_n^1=a_n$. To obtain the next power of $S$, choose one
+scalar $\lambda$ and count with its multiplicity prescribed.
+For $-1\le D\le n$ write
+\[
+ M_{n,D}^F=\sum_{\ell(G)=n}w(G)F(G)
+           \#\{\lambda\in k^\times\mid m_\lambda(G)=D+1\}.
+\]
+In particular $D=-1$ counts the choices with $m_\lambda(G)=0$. We shall
+prove that admissibility of $b_n^F$ for infinitely many $n$ implies
+admissibility of $M_{n,D}^F$ for every $n,D$ in this range.
+
+There are two uses of the choice of $\lambda$. In large groups the
+estimate of Theorem~\ref{thm:tail} singles out one scalar for all but
+a small part of the mass. This will let us determine coefficients in
+an expansion of $b_n^F$. The same coefficients give an exact formula
+for $M_{n,D}^F$ at every length, where all choices of $\lambda$ count.
+
+\subsection{The central kernel at the square}
+
+Fix $\lambda\in k^\times$ and put $\eta=\lambda^2$ and
+$\delta=[\lambda=1]$. For $G$ of length $n$ write
+\[
+ C=C_\eta(G),\qquad A=G/C,\qquad
+ c=\dim C,\qquad d=e_\lambda(G),\qquad r=\ell(K_\lambda(A)).
+\]
+As $C\le D(G)$, we have $r=r_\lambda(G)$, $n=r+d+c$ and
+$m_a(A)=m_a(G)$ for every $a$. Thus $F$ is constant on the groups
+with this quotient and kernel. By \eqref{eq:exact} their contribution
+for the chosen $\lambda$ is
+\begin{equation}\label{eq:one-fibre}
+ w(A)F(A)\sum_{Y\le C_\eta(A)}
+          \mu_{\dim Y}\,q^{-ce}\gauss{h}{c},
+ \qquad e=e_\eta(A),\quad h=\dim H_{Y,\eta}(A).
+\end{equation}
+Here the exponent $-ce$ uses the multiplicity at the square, even
+when $\eta\ne\lambda$.
+
+Split off the central direct factors of weight $\lambda$ as in
+Section~\ref{sec:lines}. Write
+\[
+ A=A_0\times E_\lambda^s,\qquad Z_\lambda(A_0)\le K_\lambda(A_0),
+ \qquad t=e_\lambda(A_0),\qquad z=\dim Z_\lambda(A_0).
+\]
+Then $d=t+s$, $K_\lambda(A)=K_\lambda(A_0)$ and $\ell(A_0)=r+t$.
+The isomorphism class of $A$ determines $A_0$ up to isomorphism
+and determines $s$. Conversely every such $A_0$ and $s\ge0$ give
+a group with this decomposition. Lemma~\ref{lem:core} gives
+\begin{equation}\label{eq:one-core}
+                  t\le 2r(r+1)^2
+\end{equation}
+whenever $A$ occurs as the indicated quotient. We impose
+\eqref{eq:one-core} before expanding the sum over $Y$. For each
+excluded $A$ and each $c$ the whole expression \eqref{eq:one-fibre}
+is zero.
+
+We have $C_\eta(A)=C_\eta(A_0)$ since the added factors have trivial
+$D(E_\lambda^s)$. Put $h_0=\dim H_{Y,\eta}(A_0)$ and
+$e_0=e_\eta(A_0)$. By \eqref{eq:repeat} and \eqref{eq:single-height},
+\[
+ w(A)=w(A_0)\frac{q^{-s(t+z)}}{G_s},\qquad
+ h=h_0+ts+\binom{s}{2}+2\delta s,\qquad e=e_0+\delta s.
+\]
+In $h-e$ there remains one extra coordinate per line precisely when
+$\lambda=\lambda^2$, coming from the $p$th power. This explains
+the shift in the multiplicities. Indeed, with
+\[
+ B(x)=x(x+1)/2,\qquad D=d+\delta-1,\qquad \tau=t+\delta-1,
+\]
+we have $s=D-\tau$ and
+\begin{equation}\label{eq:one-shift}
+ h-e=B(D)+\theta_{Y,\eta}(A_0)-B(\tau).
+\end{equation}
+The same quadratic $B(D)$ works for all $\lambda$.
+
+\subsection{Separating the two large parameters}
+
+Put $\varphi_j=\prod_{i=1}^j(1-q^{-i})$ for $j\ge0$, so that
+$G_j=q^{j^2}\varphi_j$. For nonnegative integers $c,h,e$ we have
+\begin{equation}\label{eq:gauss-expand}
+ \begin{aligned}
+ q^{-ce}\gauss{h}{c}
+  &=\sum_{b+u=c}\frac{q^{b(h-e)}}{G_b}
+                  \frac{\mu_u q^{-u(b+e)}}{G_u}\\
+  &=\sum_{b+u=c}
+    \frac{(-1)^u q^{b(h-e)-b^2-u(b+e)-B(u)}}{\varphi_b\varphi_u}.
+ \end{aligned}
+\end{equation}
+Indeed $G_c\gauss{h}{c}$ counts injective linear maps $k^c\to k^h$.
+There are $q^{bh}$ linear maps vanishing on a given $u$-space,
+where $b=c-u$. M\"obius inversion therefore gives
+$G_c\gauss{h}{c}=\sum_{b+u=c}\gauss{c}{u}\mu_u q^{bh}$, and
+$\gauss{c}{u}=G_c/(q^{bu}G_bG_u)$ by counting bases adapted to
+a subspace. This also proves the formula when $c>h$.
+
+In each term of \eqref{eq:gauss-expand} put
+\[
+                    R=r+1-\delta+u,\qquad R+D+b=n .
+\]
+For fixed $R$ both $r$ and $u$ are bounded, so \eqref{eq:one-core}
+bounds the length of $A_0$. We keep track of $b$ and $D$ by two
+variables $X$ and $V$, to be evaluated at $q^b$ and $q^{-D}$.
+
+\begin{prop}\label{prop:one-mark}
+For each $R\ge0$ there is a Laurent polynomial
+\[
+ \mathcal C_R^F(X,V)=
+ \sum_{(\alpha,\beta)\in I_R} C^F_{R,\alpha,\beta}X^\alpha V^{-\beta}
+\]
+whose coefficients are functions of the prime. The finite set
+$I_R\subset\Z^2$ depends only on $R,F$. The coefficients grow at
+most polynomially in $q$ and have a common denominator, in the sense
+that some nonzero polynomial in $\Z[q]$ multiplies each of them to
+an integer for every sufficiently large prime. For every $n\ge0$
+and $-1\le D\le n$,
+\begin{equation}\label{eq:one-mark}
+ M_{n,D}^F=
+ \sum_{\substack{R+b=n-D\\R,b\ge0}}
+ \frac{q^{bB(D)-b^2-D^2}}{\varphi_b\varphi_{D+1}}\,
+                  \mathcal C_R^F(q^b,q^{-D}).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Only $m_\lambda$ changes on passing from $A_0$ to $A$. Thus
+$F(A)=F_{A_0,\lambda}(q^{-D})$, where
+\[
+ F_{A_0,\lambda}(V)=
+ \left(qV^{-1}+\sum_{a\ne\lambda}q^{m_a(A_0)}\right)^l .
+\]
+To express $1/\varphi_s$ in terms of $D$, put
+\[
+ P_\tau(V)=\prod_{j=-1}^{\tau-1}(1-q^j V).
+\]
+For $D\ge\tau$ this gives $P_\tau(q^{-D})=\varphi_{D+1}/\varphi_s$.
+For $-1\le D<\tau$ the factor with $j=D$ vanishes. In particular,
+at $D=-1$ only $\tau=-1$ can contribute, with $P_{-1}=1$.
+
+Fix $\lambda,A_0,Y,u$. In \eqref{eq:one-fibre} substitute the weight
+of $A$ and the second expansion in \eqref{eq:gauss-expand}. Apart from
+$w(A_0)\mu_{\dim Y}F(A)$ and the sign $(-1)^u$, the term is
+\[
+ \frac{q^{b(h-e)-b^2-u(b+e)-B(u)-s^2-s(t+z)}}
+      {\varphi_b\varphi_u\varphi_s}.
+\]
+On using \eqref{eq:one-shift} and $s=D-\tau$, its exponent becomes
+\[
+ \begin{aligned}
+ &bB(D)-b^2-D^2
+    +b\big(\theta_{Y,\eta}(A_0)-B(\tau)-u\big)\\
+ &\qquad{}-D(t+z-2\tau+u\delta)
+    -B(u)-ue_0+u\delta\tau-\tau^2+\tau(t+z).
+ \end{aligned}
+\]
+Consequently the contribution to $\mathcal C_R^F(X,V)$ is
+\begin{equation}\label{eq:one-coeff}
+ \begin{aligned}
+ &w(A_0)\mu_{\dim Y}\frac{(-1)^u}{\varphi_u}
+       q^{-B(u)-ue_0+u\delta\tau-\tau^2+\tau(t+z)}\\
+ &\qquad{}\cdot X^{\theta_{Y,\eta}(A_0)-B(\tau)-u}
+        V^{t+z-2\tau+u\delta}P_\tau(V) F_{A_0,\lambda}(V).
+ \end{aligned}
+\end{equation}
+
+Sum \eqref{eq:one-coeff} over $\lambda\in k^\times$ and $r,u\ge0$
+with $r+1-\delta+u=R$. For each choice take all marked groups $A_0$
+up to isomorphism with
+\[
+ \ell(K_\lambda(A_0))=r,\quad Z_\lambda(A_0)\le K_\lambda(A_0),
+ \quad t=e_\lambda(A_0)\le 2r(r+1)^2
+\]
+and all subspaces $Y\le C_\eta(A_0)$. These choices are independent
+of $n$ and $D$. On specialization in \eqref{eq:one-mark} the zeros of
+$P_\tau$ leave precisely $s=D-\tau\ge0$. Taking $c=b+u$ now gives
+$r+t+s+c=n$, so we recover exactly the expanded sum for the chosen
+multiplicity.
+
+Finally, $\ell(A_0)\le R+2R(R+1)^2$. By Lemma~\ref{lem:bounded-data}
+all dimensions in \eqref{eq:one-coeff} are bounded in terms of $R$,
+the number of possibilities for $A_0$ is polynomially bounded in $q$,
+and the weights $w(A_0)$ have a common denominator. There are at most
+$q-1$ choices for $\lambda$ and polynomially many subspaces $Y$, since
+each is spanned by a bounded list of vectors. The powers of $q,X,V$
+in each summand after expansion are bounded in terms of $R,F$.
+The only additional denominators come from powers of $q$ and
+$1/\varphi_u$ with $u\le R$. This proves all the assertions.
+\end{proof}
+
+\subsection{The contribution near the maximum}
+
+The sum of $M_{n,D}^F$ over $D$ counts every group $q-1$ times.
+We need a different use of \eqref{eq:one-mark}. Retaining just the
+terms with $R$ bounded will approximate the mass in which every group
+is counted once. Recall that $R=r+1-\delta+u$. We bound
+$r$ first to restrict the quotients, then $R$ to restrict the
+terms of the Gaussian expansion. Put
+\[
+ T_{N,\alpha,\beta}=
+ \sum_{\substack{D+b=N\\D\ge-1,\ b\ge0}}
+ \frac{q^{bB(D)-b^2-D^2+\alpha b+\beta D}}{\varphi_b\varphi_{D+1}} .
+\]
+This is a rational function of $q$ for fixed indices. The product
+$\varphi_j$ always lies between $1/2$ and $1$ for $q\ge3$, since
+$1-\varphi_j\le\sum_{i\ge1}q^{-i}$.
+
+To see the precision we need, put $n=J+3m+\nu$. At $R=J$ we
+have $D+b=n-R=3m+\nu$. For $b=m$ and $D=2m+\nu$ the exponent
+in the summand of $T_{n-R,\alpha,\beta}$ is
+\[
+                    2m^3+(2\nu-4)m^2+O(m).
+\]
+For $R>J$ we shall obtain an upper bound with $2\nu-6$ in place
+of $2\nu-4$. We put the error halfway between them. This leaves
+room to distinguish any fixed number of powers of $q^{-m}$ in
+Section~\ref{sec:recovery}.
+
+\begin{lem}\label{lem:one-cut}
+Fix $J\ge0$ and $\nu\in\{0,1,2\}$. For every sufficiently large $m$,
+put $n=J+3m+\nu$. As $q$ tends to infinity through primes,
+\begin{equation}\label{eq:one-cut}
+ b_n^F=\sum_{R=0}^J\ \sum_{(\alpha,\beta)\in I_R}
+ C^F_{R,\alpha,\beta}\,T_{n-R,\alpha,\beta}
+       +O_{m,J,F}\big(q^{2m^3+(2\nu-5)m^2}\big).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For each fixed $m$ we may take $q>n+1$. Use
+Theorem~\ref{thm:tail} with $A=J+1$ and increase its bound on
+$r_\lambda$ to an integer $K\ge J$ if necessary. Consider the sum
+\[
+ B_K=\sum_{\ell(G)=n}w(G)F(G)
+       \#\{\lambda\in k^\times\mid r_\lambda\le K\}.
+\]
+For large $n$ each marked group contributes for at most one scalar. Indeed, suppose
+$r_\lambda,r_\mu\le K$ with $\lambda\ne\mu$. Since
+$C_{\mu^2}\le D(G)$, we have
+\[
+ e_\lambda+e_\mu+\dim C_{\mu^2}\le n,
+ \qquad e_\lambda\le r_\mu\le K.
+\]
+Thus $A=G/C_{\lambda^2}$ has length $r_\lambda+e_\lambda\le 2K$.
+But $\dim C_{\lambda^2}\le\dim H_{\lambda^2}(A)$ by the independence
+of the extension classes in Proposition~\ref{prop:exact}. The latter
+dimension is bounded in terms of $K$ by Lemma~\ref{lem:bounded-data},
+so $n$ would be bounded as well.
+
+Since $F(G)\le(q-1)^l q^{(n+1)l}$, the groups missed by $B_K$
+have total weighted mass at most
+\[
+ q^{2n^3/27-(J+1)n^2+O_F(n+1)}.
+\]
+The coefficient of $m^2$ in the exponent is $2\nu-7J-9$, which
+suffices for \eqref{eq:one-cut}.
+
+Expand all the terms of $B_K$ by \eqref{eq:one-fibre} and
+\eqref{eq:gauss-expand}.
+Since $r\le K$, the core has bounded length. For each fixed set of
+integer indices the sum of absolute values over $\lambda,A_0,Y$ is at most
+\[
+             q^{bB(D)-b^2-D^2+O_{K,F}(n+1)} .
+\]
+Indeed the exponent before collecting powers of $X,V$ is
+\[
+ b(h-e)-b^2-u(b+e)-B(u)-s^2-s(t+z).
+\]
+The terms $-u(b+e)-B(u)$ are nonpositive even when $u$ grows with
+$n$. By \eqref{eq:one-shift}, $h-e-B(D)$ and $D-s$ are bounded
+in terms of $K$. The remaining factors and the number of choices
+of $\lambda,A_0,Y$ cost at most $q^{O_{K,F}(n+1)}$ as in
+Proposition~\ref{prop:one-mark}. The number of integer indices
+depends only on $n$.
+
+All terms with $R\le J$ occur in the expansion of $B_K$, since
+$r\le R$ and $J\le K$. Grouping them as in
+Proposition~\ref{prop:one-mark} gives the sum in \eqref{eq:one-cut}.
+It remains to bound the same exponent for $R>J$.
+
+Write $N=D+b\le3m+\nu-1$ and $x=D-2N/3$. Expanding gives
+\[
+ bB(D)-b^2-D^2=
+ \frac{2N^3}{27}-\frac{4N^2}{9}
+            -\frac{N+x+5}{2}x^2-\frac{5N}{6}x .
+\]
+For $N\ge0$ we have $N+x+5\ge N/3$, so the last two terms are
+at most $25N/24$ by completing the square. The only other case is
+$D=-1,b=0$. As the cubic upper bound is eventually increasing, the
+exponent is at most
+\[
+             2m^3+(2\nu-6)m^2+O(m+1)
+\]
+throughout the range. This leaves room for the linear error above
+and proves the lemma.
+\end{proof}
+
+\section{Recovering the multiplicities}\label{sec:recovery}
+
+Suppose $b_n^F$ is admissible for infinitely many $n$. We shall
+use \eqref{eq:one-cut} to prove admissibility of the coefficients in
+Proposition~\ref{prop:one-mark}, working in increasing order of $R$.
+The exponent in the sum $T_{3m+\nu,\alpha,\beta}$ is largest near
+$b=m$, $D=2m+\nu$. Terms at bounded distance from these values
+differ in their exponents by affine functions of $m$. By taking $m$
+large we can separate the coefficients of the successive powers of
+$q^{-m}$. Several pairs $(\alpha,\beta)$ can contribute to the same
+power. To separate them we shall prove that the resulting system of
+linear equations has full column rank. First we must recover
+each row exactly. For this we use the common denominator in
+Proposition~\ref{prop:one-mark}.
+
+Fix $R\ge0$, and assume by induction that all coefficients with
+smaller first index are admissible. Choose $\nu\in\{0,1,2\}$ for
+which there are arbitrarily large $m$ with $b_{R+3m+\nu}^F$
+admissible. For these $m$ put $n=R+3m+\nu$ and
+\[
+ f_m=b_n^F-\sum_{j<R}\ \sum_{(\alpha,\beta)\in I_j}
+             C^F_{j,\alpha,\beta}\,T_{n-j,\alpha,\beta}.
+\]
+For each fixed such $m$ the function $f_m$ is admissible.
+Write $I=I_R$ and $C_{\alpha,\beta}=C^F_{R,\alpha,\beta}$.
+By Lemma~\ref{lem:one-cut}, for large $m$ in this set,
+\begin{equation}\label{eq:one-residual}
+ f_m=\sum_{(\alpha,\beta)\in I}
+             C_{\alpha,\beta}\,T_{3m+\nu,\alpha,\beta}
+             +O_m\big(q^{2m^3+(2\nu-5)m^2}\big).
+\end{equation}
+We suppress dependence on $R,F,\nu$ in error terms.
+
+\subsection{The finite product expansion}
+
+Write $b=m+i$ and $D=2m+\nu-i$, so $-m\le i\le 2m+\nu+1$.
+For a column $(\alpha,\beta)$ put
+\[
+ \omega=\alpha+2\beta,\qquad \xi=\alpha-\beta .
+\]
+The exponent at $i=0$ for $\alpha=\beta=0$ is
+\[
+ H(m)=2m^3+(2\nu-4)m^2+(B(\nu)-4\nu)m-\nu^2 .
+\]
+Subtracting this common part gives
+\begin{equation}\label{eq:one-centre}
+ bB(D)-b^2-D^2+\alpha b+\beta D-H(m)
+       =-(L(i)-\omega)m+c(i)+\xi i+\beta\nu,
+\end{equation}
+where
+\[
+ L(i)=\frac{3i^2-(5+2\nu)i}{2},\qquad
+ c(i)=\frac{i^3-(5+2\nu)i^2}{2}+(B(\nu)+2\nu)i .
+\]
+
+We shall clear both products in the denominator at once. Fix an
+integer $K>0$ and put
+\[
+ Z_m=\varphi_{m+K}\varphi_{2m+\nu+1+K}.
+\]
+For $|i|\le K$ and $m\ge K$ we have exactly
+\[
+ \frac{Z_m}{\varphi_b\varphi_{D+1}}=P_{K,i}(q^{-m}),\qquad
+ P_{K,i}(X)=
+ \prod_{a=i+1}^K(1-q^{-a}X)
+ \prod_{a=1-i}^K(1-q^{-\nu-1-a}X^2).
+\]
+Thus each of these summands, after normalization, is a Laurent
+polynomial in $X=q^{-m}$ with coefficients independent of $m$.
+For $(\alpha,\beta)\in I$ put
+\begin{equation}\label{eq:one-row}
+ U_{\alpha,\beta}(X)=
+ \sum_{i=-K}^K q^{c(i)+\xi i+\beta\nu}X^{L(i)-\omega}P_{K,i}(X),
+ \qquad U_{s,\alpha,\beta}=[X^s]U_{\alpha,\beta}(X).
+\end{equation}
+Write $A_s=\sum_{(\alpha,\beta)\in I}C_{\alpha,\beta}U_{s,\alpha,\beta}$.
+Our aim is to choose $K$ so that the rows we can recover from
+\eqref{eq:one-residual} already separate all the columns.
+
+\begin{lem}\label{lem:one-expansion}
+For any integer $S$ and all sufficiently large $K$ in terms of $S$
+and $I$, the functions $A_s$ for $s\le S$ are admissible.
+\end{lem}
+
+\begin{proof}
+For $i$ in the original sum we have $i\le 2m+\nu+1$, so that
+$i^3\le(2m+\nu+1)i^2$. Consequently
+\[
+ -mL(i)+c(i)\le -\frac{mi^2}{2}
+  +\left(\frac{5+2\nu}{2}m+B(\nu)+2\nu\right)i.
+\]
+After adding $\omega m+\xi i+\beta\nu$, the right side is at most
+$-(S+1)m$ whenever $m\ge1$ and $|i|>K$, for $K$ sufficiently large.
+This choice is uniform over the finite set $I$. Fix such a $K$.
+The ratios of the $\varphi$'s are bounded, and the $C_{\alpha,\beta}$
+are bounded by a fixed power of $q$ by Proposition~\ref{prop:one-mark}.
+The error in \eqref{eq:one-residual}, after multiplication by
+$Z_m q^{-H(m)}$, is $O_m(q^{-m^2+O(m)})$. Hence
+\begin{equation}\label{eq:one-expansion}
+ Z_m q^{-H(m)} f_m=
+    \sum_{s\le S} A_s(q)q^{-sm}
+       +O_{m,K}\big(q^{D_K-(S+1)m}\big)
+\end{equation}
+for all sufficiently large $m$ in our set. Here $D_K$ is independent
+of $m$. Indeed the finitely many coefficients in \eqref{eq:one-row}
+are Laurent polynomials in $q$. We take $D_K$ large enough that
+$A_t(q)=O_K(q^{D_K})$ for every $t$, including the terms of
+degree greater than $S$ in $X$.
+
+Choose a single nonzero polynomial $Q\in\Z[q]$ clearing the
+denominators of all the $A_s$ at large primes. Such a $Q$ exists
+by Proposition~\ref{prop:one-mark}, multiplying the common denominator
+there by a power of $q$ to clear the negative powers in the
+Laurent polynomials.
+Now choose one $m$ for which \eqref{eq:one-expansion} holds and
+$m>D_K+\deg Q$. Starting with the least power present, suppose
+the $A_t$ with $t<s$ have been recovered. Then
+\[
+ Q(q)A_s(q)=
+ Q(q)q^{sm}\left(Z_m q^{-H(m)} f_m-
+                     \sum_{t<s}A_t(q)q^{-tm}\right)+o(1).
+\]
+The terms with $t>s$ tend to zero by our choice of $m$. The expression
+before the error on the right is admissible. On the corresponding
+progression the integer on the left thus differs from a rational
+function by $o(1)$, hence also from its polynomial part by $o(1)$.
+The values of a fixed rational-coefficient polynomial at integers lie
+in $h^{-1}\Z$ for some positive integer $h$. Once the difference
+is smaller than $1/h$ it must vanish. Dividing by $Q$ proves
+admissibility of $A_s$, completing the induction.
+\end{proof}
+
+\subsection{A nonsingular set of rows}
+
+We choose one row for each column. In that row the term from
+a large positive $i$ will dominate the terms from all smaller
+indices. A determinant term using the designated $i$ in every row
+must preserve $\omega$. Within each block of constant $\omega$
+the linear term $\xi i$ will distinguish the columns. We may assume
+$I$ is nonempty.
+
+\begin{lem}\label{lem:one-rank}
+Order the $h=|I|$ columns so that within each value of $\omega$
+they occur in increasing order of $\xi$. Choose a positive integer
+$P$ bounding all $|\xi_j|$ and $|\omega_j-\omega_k|$. Put
+\[
+ T=32hP,\qquad i_j=T+j,\qquad s_j=L(i_j)-\omega_j
+                   \quad(1\le j\le h).
+\]
+For every $K\ge T+h$ the rows $s_1,\ldots,s_h$ form a nonsingular
+matrix over $\Q(q)$.
+\end{lem}
+\begin{proof}
+Expand the determinant into signed monomials. Factor $q^{\beta_k\nu}$
+out of column $k$. The diagonal choice $i=i_j$ with the constant
+term of $P_{K,i_j}$ in every row has degree
+\[
+                        \sum_j(c(i_j)+\xi_j i_j).
+\]
+We show that this degree occurs just once.
+
+A term from index $i$ in row $j$ and column $k$ uses the coefficient
+of $X^v$ in $P_{K,i}$, where
+\[
+                  v=L(i_j)-L(i)+\omega_k-\omega_j\ge0.
+\]
+Thus $|i|\le i_j$, since $L(-r)\ge L(r)$ for $r\ge0$ and
+$L(i_j+1)-L(i_j)>P$. If $i=i_j$ in every row, then each
+$\omega_k-\omega_j$ is nonnegative. Their sum is zero, so the
+permutation preserves $\omega$ and every $v$ is zero. At fixed
+$\omega$ the $\xi$'s are distinct since $\omega-\xi=3\beta$.
+The sum of the products $\xi_k i_j$ is therefore largest only
+on the diagonal, by the strict rearrangement inequality within each
+block.
+
+It remains to bound the terms with $i<i_j$ in at least one row.
+In either product defining $P_{K,i}$ a factor can increase the degree
+in $q$ only when its exponent of $q$ is positive. This can happen
+in at most one of the two products. The sum of its positive exponents
+is at most $1+\cdots+(|i|-1)\le i^2/2$. For integral $r\ge32$ we have
+\[
+ \max_{i<r} c(i)=c(r-1),\qquad c(r)-c(r-1)\ge r^2.
+\]
+Indeed $c(i)\le0$ for $i\le0$, and $c$ is increasing for $i\ge 6$
+by its formula. Its values at $0,\ldots,6$ are at most $150$,
+whereas $c(31)>150$. The second inequality follows by subtraction.
+Thus a row with $i<i_j$ contributes degree at most
+$c(i_j)-T^2/2+2TP$, using $i_j\le 2T$.
+
+In any row with $i=i_j$ we have $v\le P$, so at most $P$ nonconstant
+factors can be chosen. Each adds at most $i_j$ to the degree.
+The contribution of this row is at most $c(i_j)+4TP$.
+A term with even one smaller index therefore has degree at most
+\[
+                 \sum_j c(i_j)+4hTP-T^2/2
+                 <\sum_j c(i_j)-2hTP.
+\]
+This is strictly below the diagonal degree, proving the lemma.
+\end{proof}
+
+Take $S=\max_j s_j$ and choose $K\ge T+h$ large enough for
+Lemma~\ref{lem:one-expansion}. We now know the $h$ sums $A_{s_j}$
+are admissible. Inverting the matrix of Lemma~\ref{lem:one-rank}
+away from the finitely many zeros of its determinant gives
+admissibility of all the $C_{\alpha,\beta}$. This completes the
+induction on $R$. In particular \eqref{eq:one-mark}, a finite sum
+at any prescribed $n,D$, proves the assertion about $M_{n,D}^F$
+from Section~\ref{sec:single}.
+\begin{proof}[Proof of Theorem~\ref{thm:histogram}]
+Starting with $F=1$ gives admissibility of all $M_{n,D}^1$,
+so $a_n=(q-1)^{-1}\sum_{D=-1}^n M_{n,D}^1$ is admissible for
+every $n$. For each $l\ge0$, admissibility of $b_n^{S^l}$ for
+infinitely many $n$ gives admissibility of all $M_{n,D}^{S^l}$,
+and hence of
+\[
+             b_n^{S^{l+1}}
+                =\sum_{D=-1}^n q^{D+1}M_{n,D}^{S^l}
+\]
+for every $n$. Induction gives all powers.
+
+Fix $n$. Since
+$\sum_a m_a(G)\le n+1$, there are only finitely many possible
+histograms, independently of the prime. For each multiset $v$ of
+positive integers with sum at most $n+1$, put
+\[
+              \psi_v(q)=q-1+\sum_{i\in v}(q^i-1),
+\]
+counting repetitions. This is $S(G)$ when $G$ has histogram $v$,
+since all $q-1$ scalars contribute at least one. The polynomials
+$\psi_v$ are distinct, as the coefficient of $q^i$ in $\psi_v(q)-(q-1)$
+is the multiplicity of $i$ in $v$ for $i>0$. Writing $W_v$ for the
+mass at $v$, we have
+\[
+               b_n^{S^j}=\sum_v W_v \psi_v(q)^j .
+\]
+Taking $j$ from zero to one less than the number of multisets gives
+an invertible Vandermonde system over $\Q(q)$. Hence all $W_v$ are
+admissible. Multisets of larger sum have mass zero.
+\end{proof}

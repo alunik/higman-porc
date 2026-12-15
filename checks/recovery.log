@@ -1,0 +1,8 @@
+Tue Dec 15 20:15:30 UTC 2026
+[build-host]
+174221e0e136b0525bb01ec016b452d3e6bd1385fd938378700f7cc72adb8d78  recovery.py
+primes 3 5 7 11 17
+finite-product identities 4800
+product inversion identities 10125
+PASS
+Tue Dec 15 20:15:32 UTC 2026

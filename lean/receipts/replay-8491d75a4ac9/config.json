@@ -1,0 +1,1273 @@
+{
+ "dependencies": {
+  "Cli": "34d2efffcb6dc8d5f3537cf6a7f88bfaa999ec49",
+  "LeanSearchClient": "9d39f9bb0c30aa2f6200808805ff16e6ce950890",
+  "Qq": "6d26f8bb4b2bb78f929ad160feac508866821316",
+  "aesop": "29c64c56cc38211d39b306db2df11701e3d3de11",
+  "batteries": "30691c775364967184547c94468bf6b5f25400fb",
+  "importGraph": "b3cc36c295aa5e3e3c0197b09a6556298e710447",
+  "mathlib": "2cabef97b63d3275776b8b060d802de6a6fa1055",
+  "plausible": "c2d7840c65673533e15b499f25beecdc6227f7d8",
+  "proofwidgets": "17137fad38a2cc782ff00b323a13c3a991d085ab"
+ },
+ "driver_sha256": "b876ca56e8a5b49597188b1d698fe9761d20bb89d96ccef5511e15f6cc0467e8",
+ "files": {
+  "CebotarevDensity/Abelian.lean": [
+   "21a49d45e5c6bdfc94ee4e2ded570d3957d79c892d55786b878f2f469b3fdf98",
+   [
+    "CebotarevDensity/Cyclotomic.lean",
+    "CebotarevDensity/FixedFieldDensity.lean"
+   ]
+  ],
+  "CebotarevDensity/Cyclotomic.lean": [
+   "c6ba515447f60d75c218f8e4274dfcd75a9e3be6764df9cfd5c850b2f01674d5",
+   [
+    "CebotarevDensity/ZetaProduct.lean",
+    "CebotarevDensity/CyclotomicNormResidue.lean",
+    "CebotarevDensity/ForMathlib/CharacterOrthogonality.lean"
+   ]
+  ],
+  "CebotarevDensity/CyclotomicNormResidue.lean": [
+   "4eb734e12d2ac2bd58eb6de86c1f8367cde5a34340011e185bda0e24259402e5",
+   [
+    "CebotarevDensity/Frobenius.lean"
+   ]
+  ],
+  "CebotarevDensity/Density.lean": [
+   "2449797846805d94a8f5ac3466c855ca094d4d749d3dc04913d7037e9efe88e9",
+   [
+    "CebotarevDensity/ForMathlib/LogOneDivSubOne.lean",
+    "CebotarevDensity/NumberFieldEulerProduct.lean"
+   ]
+  ],
+  "CebotarevDensity/FixedFieldDensity.lean": [
+   "d1fd19cd8b0da42d53aa03fc211643d453bfa328d5a5842828183bf96fca51bd",
+   [
+    "CebotarevDensity/Cyclotomic.lean"
+   ]
+  ],
+  "CebotarevDensity/ForMathlib/CharacterOrthogonality.lean": [
+   "676d91543052e5b07a3ceeea670e8793e4ce203df4cff68221a500bd69c4de71",
+   []
+  ],
+  "CebotarevDensity/ForMathlib/IdealCongruenceCount.lean": [
+   "5d229129e894cdda4ef89639adff76968d01f4e69202feb63503e4d72acc86e8",
+   [
+    "CebotarevDensity/ForMathlib/CharacterOrthogonality.lean",
+    "CebotarevDensity/ForMathlib/LatticePointCount.lean",
+    "CebotarevDensity/ForMathlib/NormLeOneLipschitz.lean"
+   ]
+  ],
+  "CebotarevDensity/ForMathlib/LatticePointCount.lean": [
+   "c87c6eda4a38c79fa0e2c774229ed5902be3d185abbabb480060fc2330dc87ec",
+   []
+  ],
+  "CebotarevDensity/ForMathlib/LogOneDivSubOne.lean": [
+   "b1abf715e1e79041eb61922f7f0ebb323f3bfcb90f6d5541c1161db3c5b5d5dd",
+   []
+  ],
+  "CebotarevDensity/ForMathlib/NormLeOneLipschitz.lean": [
+   "ded69c86594dca3a2e5a0e85795f2af91ee97288c2bdc0639e7c144df008eef7",
+   []
+  ],
+  "CebotarevDensity/Frobenius.lean": [
+   "0df5817d0f47d8ee77e0588655b754119b8a2306515ac5a1ed9cd5dae17765d6",
+   [
+    "CebotarevDensity/Density.lean"
+   ]
+  ],
+  "CebotarevDensity/Main.lean": [
+   "d2b7b56411b59fcd9900daa7fdc760cca28196a9abee03ec9303ff13ad97edf8",
+   [
+    "CebotarevDensity/Abelian.lean",
+    "CebotarevDensity/FixedFieldDensity.lean"
+   ]
+  ],
+  "CebotarevDensity/NumberFieldEulerProduct.lean": [
+   "abc011e0c70f37fbeacc46b1073aeaadd5de1aefa7bc0d75f8f304046bfd6e57",
+   []
+  ],
+  "CebotarevDensity/ZetaProduct.lean": [
+   "f0d592f399f07ba9c4bb1b5079e85a82010fe38310fa22d452deb5c1b22eec6d",
+   [
+    "CebotarevDensity/Frobenius.lean",
+    "CebotarevDensity/CyclotomicNormResidue.lean",
+    "CebotarevDensity/ForMathlib/IdealCongruenceCount.lean",
+    "CebotarevDensity/ForMathlib/LatticePointCount.lean",
+    "CebotarevDensity/ForMathlib/NormLeOneLipschitz.lean"
+   ]
+  ],
+  "Paper/Degree.lean": [
+   "8ba3f4b7a2f250ddf5325641d1403c0aa75d250390ad92b1e330d24a3a0015e4",
+   []
+  ],
+  "Porc.lean": [
+   "0dc32674c57996cd30a1346505cdec65dc564fd6e3b83418d1c9f330ed9b628b",
+   [
+    "Porc/MatrixJoin.lean",
+    "Porc/ProfileCover.lean",
+    "Porc/SmallEncode.lean"
+   ]
+  ],
+  "Porc/Abelian.lean": [
+   "7a79bb8e7388ecfa83e40717e6b3f3acee66116aaaf0b29289cad9e8115fc81e",
+   [
+    "Porc/Admissible.lean"
+   ]
+  ],
+  "Porc/Admissible.lean": [
+   "609324077dba9a2875afe2d4490c5665896086ae64dc919a5fb81c5aae245c9f",
+   [
+    "Porc/Statement.lean",
+    "Paper/Degree.lean"
+   ]
+  ],
+  "Porc/ApproxAll.lean": [
+   "4377c44f7c5fe819f056d82ed18d8ec07d260f6fab4683db66b650881cb8dac3",
+   [
+    "Porc.lean",
+    "Porc/ApproxDefs.lean",
+    "Porc/ApproxTotals.lean"
+   ]
+  ],
+  "Porc/ApproxCancel.lean": [
+   "f507798863768497fd04b035353c7b580ea47c91587d8a80f5b17327b2c4f22f",
+   [
+    "Porc/ApproxDefs.lean",
+    "Porc/RowCatalogue.lean"
+   ]
+  ],
+  "Porc/ApproxComparison.lean": [
+   "77fd0f53f1d4fe3b2428bc0bd43cec6902bb02b01fc97f39f77b4748be2a3eb6",
+   [
+    "Porc/ApproxPeak.lean",
+    "Porc/ApproxPeriod.lean"
+   ]
+  ],
+  "Porc/ApproxDefs.lean": [
+   "bd1c97230373eaf98353c2fed5886dee9033545cb14e0e63f1ed595f6dd0390d",
+   [
+    "Porc/Peeling.lean"
+   ]
+  ],
+  "Porc/ApproxFirst.lean": [
+   "7145c7a172cd34385071f5e857395d4d83e6631e740e25e40279c1bd52753e57",
+   [
+    "Porc.lean",
+    "Porc/ApproxDefs.lean"
+   ]
+  ],
+  "Porc/ApproxFit.lean": [
+   "c6bf574d0406e16adb7d51b2dc12c905a616b7dbb5ce476f0149a07d7f1416bd",
+   [
+    "Porc/ApproxDefs.lean"
+   ]
+  ],
+  "Porc/ApproxLeading.lean": [
+   "cafce69f2ebb4c7c70b849254cd677143c69c2cdb4a71d80fe74085605d91ac6",
+   [
+    "Porc/ApproxPeak.lean"
+   ]
+  ],
+  "Porc/ApproxNorm.lean": [
+   "054c605a1fae60699bb7a77a4b742ca633423c1a3683fffce754d5b098953014",
+   [
+    "Porc/RowAssembly.lean",
+    "Porc/Denominator.lean"
+   ]
+  ],
+  "Porc/ApproxPeak.lean": [
+   "986ce0321aebb60e6ef1a439b9af85ba3da5eb6716e288d075d8e01d4a09f4cf",
+   [
+    "Porc/ApproxDefs.lean"
+   ]
+  ],
+  "Porc/ApproxPeriod.lean": [
+   "bc649a355dc8ae2ee314146bc0039d2553826d01895eab2913e4b3197c9e601c",
+   [
+    "Porc/ApproxDefs.lean"
+   ]
+  ],
+  "Porc/ApproxRow.lean": [
+   "63b4d118d07d59c317995b96c2646a3e89e29d5f5a3bd00d794acf2a01c1c9bf",
+   [
+    "Porc/ApproxDefs.lean"
+   ]
+  ],
+  "Porc/ApproxScale.lean": [
+   "7402cc482d7b070bdce05163ed0724c9f6dd5886c9d76f6001753da79680f73b",
+   [
+    "Porc/ApproxDefs.lean"
+   ]
+  ],
+  "Porc/ApproxTheorem.lean": [
+   "58d74526982f714b352093cbc5acf660b558f3c3cd7f42a086eb7f99a493e3c7",
+   [
+    "Porc/ApproxZero.lean",
+    "Porc/ApproxFirst.lean",
+    "Porc/ApproxRow.lean",
+    "Porc/ApproxFit.lean",
+    "Porc/ApproxScale.lean",
+    "Porc/ApproxPeriod.lean"
+   ]
+  ],
+  "Porc/ApproxTotals.lean": [
+   "d1d76b1bdfa6a9f7b6146119b4284e84eb264c1f3ee76d15a29f76284c3db07c",
+   [
+    "Porc/ApproxDefs.lean",
+    "Porc/RowAssembly.lean"
+   ]
+  ],
+  "Porc/ApproxZero.lean": [
+   "d43af140c2d934444b64a1c0ed1bba10c1cb25d39210155c5d53a7145a48ec8a",
+   [
+    "Porc/ApproxDefs.lean",
+    "Porc/ApproxNorm.lean"
+   ]
+  ],
+  "Porc/Approximation.lean": [
+   "30d4d5b272d274800fe38cf4d35b74d41ba0b68ff2aa5ede696c38ae5b49fcbb",
+   [
+    "Porc/ApproxTheorem.lean",
+    "Porc/ApproxAll.lean",
+    "Porc/ApproxCancel.lean",
+    "Porc/ApproxLeading.lean",
+    "Porc/ApproxComparison.lean"
+   ]
+  ],
+  "Porc/Arithmetic.lean": [
+   "b53b9deb2cb898961fc2ae9663f443c45fd3cd78889874747045b9ec1d97db72",
+   [
+    "Porc/Obstruction.lean",
+    "Porc/CubicField.lean",
+    "Porc/CubicResidue.lean",
+    "Porc/Chebotarev.lean",
+    "CebotarevDensity/Main.lean"
+   ]
+  ],
+  "Porc/Automorphism.lean": [
+   "a95c741691c0a66bb4ace81e1577c1bc6368fb655589639f6259fa88a8a7ee7b",
+   [
+    "Porc/Tail.lean",
+    "Porc/Defect.lean"
+   ]
+  ],
+  "Porc/Avoid.lean": [
+   "22291a9039b5b9e00c31643362ff8b5a0c99ea772f908d46b4885513799d526b",
+   [
+    "Porc/Admissible.lean"
+   ]
+  ],
+  "Porc/BoundedCore.lean": [
+   "dd04e49095060bc117d703164e57d0deda6d7e69c810fcfbca1b75e82abc7ef4",
+   [
+    "Porc/TopBound.lean"
+   ]
+  ],
+  "Porc/Catalogue.lean": [
+   "d83dbcb94213432b4f9fcbd5c7a45b32ab65b2b11b2054ba79b44c6581b7bdc8",
+   [
+    "Porc/Denominator.lean",
+    "Porc/ExactMass.lean",
+    "Porc/GroupHistogram.lean"
+   ]
+  ],
+  "Porc/CentralCost.lean": [
+   "36cdcfef94dba0453a397c8c2d446377cb5e1d9cf34be5002453f7530d5b99ab",
+   [
+    "Porc/PivotSelection.lean",
+    "Porc/Defect.lean"
+   ]
+  ],
+  "Porc/CentralEncode.lean": [
+   "7e8ef134b0c6329b7186f83c3e86743c042bd9ab9b7a1abc334b1c93f2b2335c",
+   [
+    "Porc/CentralPowers.lean",
+    "Porc/CentralLaws.lean",
+    "Porc/CentralCost.lean",
+    "Porc/ShortLifts.lean"
+   ]
+  ],
+  "Porc/CentralLaws.lean": [
+   "6d869f15898d8c9bb91ffc29cd7d40081eaaf497ea9cf0a99bbc1a5e1521cd35",
+   [
+    "Porc/TwoCuts.lean",
+    "Porc/Reconstruct.lean",
+    "Porc/Defect.lean"
+   ]
+  ],
+  "Porc/CentralPowers.lean": [
+   "c098b4cd700b4d21ae477bd4893e9fba88dcb2e99366a2675f98133cb39cbbb5",
+   [
+    "Porc/Reconstruct.lean"
+   ]
+  ],
+  "Porc/Chebotarev.lean": [
+   "c8dff5e78c2e25e1808c476b704e6eb6a69b4c5107d6261e41999cb1bc180f3f",
+   [
+    "CebotarevDensity/Main.lean"
+   ]
+  ],
+  "Porc/Classify.lean": [
+   "7c67edb0e222db936fe851f93d806a4c6db7082b0d516a78ce135cc0411b0e3d",
+   [
+    "Porc/Identity.lean",
+    "Porc/RawCoordinates.lean",
+    "Porc/Saturation.lean"
+   ]
+  ],
+  "Porc/Cocycle.lean": [
+   "57d0ac2cf44bc2597bce2bd0103a868513ac1994e006ab29f857f111ba8775fb",
+   [
+    "Porc/Top.lean"
+   ]
+  ],
+  "Porc/Commutator.lean": [
+   "ab8011bad559df383955bed0b921795fd90170798fff1b812cd754e7217ee7bf",
+   [
+    "Porc/Inflation.lean",
+    "Porc/Elementary.lean"
+   ]
+  ],
+  "Porc/Compression.lean": [
+   "d4cf60a36946695e3dad812c8910638ac8859f530056a6c6e1c3c5b8e76ec695",
+   [
+    "Porc/Isotropic.lean"
+   ]
+  ],
+  "Porc/Conditional.lean": [
+   "4ea0d717afef938d4344b7b67d15ebe742b0820328987b12a72f888dcfcc38fa",
+   [
+    "Porc/ModelMass.lean",
+    "Porc/Reduction.lean",
+    "Porc/Support.lean"
+   ]
+  ],
+  "Porc/CoordinateBridge.lean": [
+   "57c4ffd7434e12c903fefd1413244c5271d2bf37250146d75882ccb6a9d6c07b",
+   [
+    "Porc/Recognition.lean",
+    "Porc/ModelTests.lean",
+    "Porc/Exhaustion.lean",
+    "Porc/Commutator.lean"
+   ]
+  ],
+  "Porc/CoreClass.lean": [
+   "2fab0ae6fd6e5861475dbad2f3111e9ef845fed63f4a816d4bc0795002df1f92",
+   [
+    "Porc/SplitWeight.lean"
+   ]
+  ],
+  "Porc/CoreFormula.lean": [
+   "d0f1d1bf19a49d9a76c32a47c9ec4c64de0074af7fc1eee5a86aed60f25f2184",
+   [
+    "Porc/Reduction.lean",
+    "Porc/Regroup.lean",
+    "Porc/ExactMass.lean",
+    "Porc/SplitWeight.lean",
+    "Porc/DirectProduct.lean",
+    "Porc/Repeat.lean",
+    "Porc/LiftCriterion.lean"
+   ]
+  ],
+  "Porc/CoreSum.lean": [
+   "f95e53a8a2aab7b41149c2fdd26242c09191a7bd48c4e0b87143cd4d8c65d894",
+   [
+    "Porc/CoreClass.lean",
+    "Porc/Repeat.lean",
+    "Porc/RowCatalogue.lean"
+   ]
+  ],
+  "Porc/CubicField.lean": [
+   "d948d772ed0b97f3c15b46362f656916fb3421b69a4a76d07d1ec387992e1410",
+   []
+  ],
+  "Porc/CubicResidue.lean": [
+   "8ecb8c7d4c7faffca6b1c8a251ea916ead8939bdd5c8dd1a6316ba17d45720c6",
+   []
+  ],
+  "Porc/Cutoff.lean": [
+   "a9ac259ad4adb6fc59497e2f27c8a99d7cdf8d11f93112b0b4ce7b96d79f0e4a",
+   [
+    "Porc/Extraction.lean",
+    "Porc/Truncation.lean"
+   ]
+  ],
+  "Porc/CyclicRank.lean": [
+   "de4cdb178cbac08d807db379897aa2e8d78b682b85fc13875b7f6d6db7c61dce",
+   []
+  ],
+  "Porc/Defect.lean": [
+   "6905ea1e6a05475f43f6e949496b58fd308333f10f4c2b2da00151127ae6c1c3",
+   [
+    "Porc/Excluded.lean",
+    "Porc/Denominator.lean"
+   ]
+  ],
+  "Porc/Denominator.lean": [
+   "1007e98869881291911b25dc66809bba9c2ab72c0b552db7d1b023f655a7e43d",
+   [
+    "Porc/Gaussian.lean",
+    "Porc/GroupCount.lean",
+    "Porc/RowExtraction.lean",
+    "Porc/Reconstruct.lean"
+   ]
+  ],
+  "Porc/DiagonalTop.lean": [
+   "81b7faa676ee3054ffdab099fce5154a4a72f0e8d39ad1a05d5112eac6eebd1c",
+   [
+    "Porc/TopBound.lean",
+    "Porc/Elementary.lean",
+    "Porc/ModelTests.lean"
+   ]
+  ],
+  "Porc/DimensionIso.lean": [
+   "f5bd6ae1b3e8b785779bff3295d4c97b0cb8081c71a951f07c0035cbc586d021",
+   [
+    "Porc/LiftCriterion.lean",
+    "Porc/ModelTests.lean",
+    "Porc/Realization.lean"
+   ]
+  ],
+  "Porc/DirectProduct.lean": [
+   "8e04de87b45a212ed5d1062e3c1aa6ed73ca007608ff800c795fe36c4ffb105e",
+   [
+    "Porc/Elementary.lean",
+    "Porc/Kernel.lean"
+   ]
+  ],
+  "Porc/Elementary.lean": [
+   "4e42152bb2c05e16293b8cd28e5b7374191c4cc7af3c60335ade7563a8f4d841",
+   [
+    "Porc/Inflation.lean"
+   ]
+  ],
+  "Porc/Endpoints.lean": [
+   "ab398f0c629271bda5ce8a286b8a06e1b26f3befbf2891faae2b4e0bc556eaa5",
+   [
+    "Porc/KernelAut.lean"
+   ]
+  ],
+  "Porc/Euler.lean": [
+   "e7dd36546aea3725335900d6b9c360c4aa0fb4ce56a1ff012caf353574354b70",
+   [
+    "Porc/SingleMark.lean",
+    "Porc/Shift.lean",
+    "Porc/RowRecovery.lean"
+   ]
+  ],
+  "Porc/ExactMass.lean": [
+   "8a650c2065625607278ce0ee8d0d45f2517a89f2339924d6dd6c5e1aecafe4d6",
+   [
+    "Porc/Gaussian.lean",
+    "Porc/GroupCount.lean",
+    "Porc/Cocycle.lean"
+   ]
+  ],
+  "Porc/Excluded.lean": [
+   "6865869593e8c74afe6ee95dd523f4d3428fd4eccc1d3cc2566d815a84baba12",
+   [
+    "Porc/GroupHistogram.lean",
+    "Porc/Tail.lean"
+   ]
+  ],
+  "Porc/Exhaustion.lean": [
+   "bf1e2ce7d9426881984e8bae092b9f9eb5e5a998f044e0fe3ff64b49ce7fac48",
+   [
+    "Porc/Inflation.lean"
+   ]
+  ],
+  "Porc/Exponential.lean": [
+   "075cfaeae7c616d7fdee069ca16c632f6151be7b8d6a811689669fe43e0f0434",
+   [
+    "Porc/MatrixRecovery.lean",
+    "Porc/Gaussian.lean"
+   ]
+  ],
+  "Porc/Extraction.lean": [
+   "12309c4a03eaf7afaafd60d93c3ed0d386d490d9b36782e65dedd3d72814b6bf",
+   [
+    "Porc/GroupHistogram.lean",
+    "Porc/Peeling.lean"
+   ]
+  ],
+  "Porc/Fibers.lean": [
+   "40b8485bda93a3ced9c73110f6a5a9b9b7585ade52dbf6f1a32c11d9c87fd4a2",
+   [
+    "Porc/Excluded.lean",
+    "Porc/Cutoff.lean"
+   ]
+  ],
+  "Porc/FrameActual.lean": [
+   "34ae734625dc11ac5b030085cc97ba216a99baf16d9ffac724a2bbd78f102dc0",
+   [
+    "Porc/FrameBase.lean"
+   ]
+  ],
+  "Porc/FrameBase.lean": [
+   "ba57d9a163a912afd2169136842842593bf20acca7daade99062d9ede3fabd4c",
+   [
+    "Porc/Variation.lean"
+   ]
+  ],
+  "Porc/FrameCount.lean": [
+   "8f9d2cd8b4d9624b8e1a4f9a012b687be6f2e62fd6579d7ba792f89a54f5f8be",
+   [
+    "Porc/FrameSlots.lean"
+   ]
+  ],
+  "Porc/FrameEncode.lean": [
+   "eb93af41f60c960cb5b5301c2523000cb893a02cf72fa9019dd156d48597d3d7",
+   [
+    "Porc/FrameActual.lean",
+    "Porc/FrameCount.lean",
+    "Porc/FrameBase.lean",
+    "Porc/Realization.lean",
+    "Porc/FrameLaw.lean"
+   ]
+  ],
+  "Porc/FrameJoin.lean": [
+   "428d8d59971d856e93319cf5aaacfae375410f790ea74d5a2fe385aa64e38ce5",
+   [
+    "Porc/TestItem.lean",
+    "Porc/PaddedSum.lean",
+    "Porc/FreeCover.lean",
+    "Porc/FreeMass.lean",
+    "Porc/ManyExists.lean"
+   ]
+  ],
+  "Porc/FrameLaw.lean": [
+   "006ddb85ecb7b5ffbb35db6ac0d2e58631fd38c3a6915b515711511811b58a41",
+   [
+    "Porc/Reconstruct.lean",
+    "Porc/Defect.lean"
+   ]
+  ],
+  "Porc/FrameSlots.lean": [
+   "fe371f600fe2a92c9845370230472a70c9dbb24ec692d2f14a023edc42f8a7f9",
+   [
+    "Porc/FrameBase.lean"
+   ]
+  ],
+  "Porc/FreeCover.lean": [
+   "d80eb086404c1d40ec5ab09454b0f15e9fe53be68a06f763414d5fe04f6f3e2e",
+   [
+    "Porc/FreeFrame.lean",
+    "Porc/ManySplit.lean",
+    "Porc/ManyUnique.lean",
+    "Porc/LabelDimensions.lean"
+   ]
+  ],
+  "Porc/FreeFrame.lean": [
+   "07ff388090e9082f0c57400e7c839234a758edacbeabaf3ec5c6a0e16a7be3a8",
+   [
+    "Porc/Realization.lean"
+   ]
+  ],
+  "Porc/FreeMass.lean": [
+   "0592410afea35b50cfb44554aa7403a1775bf9073c5484c42950156df969b342",
+   [
+    "Porc/FreeTest.lean",
+    "Porc/FreeQuotient.lean",
+    "Porc/Regroup.lean"
+   ]
+  ],
+  "Porc/FreeQuotient.lean": [
+   "fb03cdd8c5c370859243a58e3950d2d837365dfced037839b9528374ee60ab23",
+   [
+    "Porc/FreeFrame.lean",
+    "Porc/LiftCriterion.lean"
+   ]
+  ],
+  "Porc/FreeTest.lean": [
+   "ff3314eb23c528b212c177e269f09a25056cb8caddae2dc8115274a6ebde7b17",
+   [
+    "Porc/FreeFrame.lean",
+    "Porc/LiftCriterion.lean"
+   ]
+  ],
+  "Porc/Gaussian.lean": [
+   "7a361d99483e348024d3b6a8d69bee3c2d92f01cf075fabde021330132c8541a",
+   []
+  ],
+  "Porc/GroupCount.lean": [
+   "b806cb13e58b250dc0975222484cd5aa416211f7fc846aacab8db8662dab7793",
+   [
+    "Porc/Statement.lean"
+   ]
+  ],
+  "Porc/GroupHistogram.lean": [
+   "f5059318116e455219bf39a155aedf7c0f79ae649a95046d92c089f651beea04",
+   [
+    "Porc/GroupCount.lean",
+    "Porc/Histogram.lean",
+    "Porc/TopBound.lean"
+   ]
+  ],
+  "Porc/Histogram.lean": [
+   "c15f8de54e66815616cc32776835da6b6e78f7ccd467ff7800ef8287184ce5ba",
+   [
+    "Porc/Moments.lean"
+   ]
+  ],
+  "Porc/Identity.lean": [
+   "55f542248a45dbf96ecfbc0ea1ddf1632f7d3e1df4579361505df834bbe17418",
+   [
+    "Porc/DiagonalTop.lean",
+    "Porc/Commutator.lean",
+    "Porc/Exhaustion.lean",
+    "Porc/LabelDimensions.lean"
+   ]
+  ],
+  "Porc/ImposedRank.lean": [
+   "b59122fd64e3970d68779f4428aac393f951c45f7ff6836fadfb7ad182488ce1",
+   []
+  ],
+  "Porc/Incidence.lean": [
+   "3f4ed1ecd5a58524a5be8a8ddf7c290a4094f2694fd6c11728983191580ec325",
+   []
+  ],
+  "Porc/IncidenceMass.lean": [
+   "a812f2b0e2c28f1917f3755f892173ff35e7238b77b55b052421e71acf5b2877",
+   [
+    "Porc/Arithmetic.lean",
+    "Porc/Incidence.lean"
+   ]
+  ],
+  "Porc/Inflation.lean": [
+   "3746ff4120fcc5de7c3149f24e3414d95c3fcbc25855137d217bf44d1ed339b8",
+   [
+    "Porc/Cocycle.lean"
+   ]
+  ],
+  "Porc/Inputs.lean": [
+   "8c85ff41b7d97dd6454b0141dc94f0cbda33ea0ed73bf3789fd84916684cf1ca",
+   [
+    "Porc/Conditional.lean",
+    "Porc/Cutoff.lean",
+    "Porc/Excluded.lean",
+    "Porc/ModelTests.lean"
+   ]
+  ],
+  "Porc/InvariantHeight.lean": [
+   "fc68f70c3b03fd50b2e06055ec4c058a4b7f7dc3deb4ebb0cb408c9be3a4df87",
+   [
+    "Porc/OneFiber.lean",
+    "Porc/Inflation.lean"
+   ]
+  ],
+  "Porc/Isotropic.lean": [
+   "d41cf7f200f519f2026873e13cf927d45d8ab5f85744ed8856baae441e235788",
+   []
+  ],
+  "Porc/KeepCenter.lean": [
+   "e7a4d3733edf188f7da33c389a6b4e4beead96d9fb3a0ef9cedcec85bdece5e2",
+   [
+    "Porc/Defect.lean",
+    "Porc/Reconstruct.lean"
+   ]
+  ],
+  "Porc/Kernel.lean": [
+   "96a728692f39c33899b77fca131d274062fd233384739ed9a0eb8389dfd6de09",
+   [
+    "Porc/ExactMass.lean"
+   ]
+  ],
+  "Porc/KernelAut.lean": [
+   "b2c9b363c35cb47d2b23ddbb5cc723a0e49aba82cc9da213083e0d1644932a4f",
+   [
+    "Porc/Kernel.lean"
+   ]
+  ],
+  "Porc/LabelCount.lean": [
+   "86550a8152a033146f954853a10e663a7f6547a03d3d88db48a6979d2b4fcbae",
+   [
+    "Porc/Weights.lean",
+    "Porc/Avoid.lean",
+    "Porc/Monomial.lean"
+   ]
+  ],
+  "Porc/LabelDimensions.lean": [
+   "b0382e59b9468f4747a34fc54d6fc65ec901fdfaa5c526498ef3421ce75f6b96",
+   [
+    "Porc/ModelTests.lean",
+    "Porc/Elementary.lean"
+   ]
+  ],
+  "Porc/LabelledMass.lean": [
+   "e77b9dcd1cc640eaceabf30cd902c50db93e5734503bd13274bc3b6fe8ff8dcf",
+   [
+    "Porc/IncidenceMass.lean",
+    "Porc/LabelCount.lean"
+   ]
+  ],
+  "Porc/LiftCriterion.lean": [
+   "34e42a07e90e1e63a316e243d98068496728d9681ff657bad003563d4a7291b6",
+   [
+    "Porc/ExactMass.lean",
+    "Porc/Inflation.lean",
+    "Porc/Elementary.lean"
+   ]
+  ],
+  "Porc/Main.lean": [
+   "49533d921926bf251d4f7facb109772dcaefa85912b94dde0b39fb47c82d689b",
+   [
+    "Porc/Classify.lean",
+    "Porc/Inputs.lean",
+    "Porc/RowAssembly.lean"
+   ]
+  ],
+  "Porc/ManyBound.lean": [
+   "99444a622541174c1e478a91b2450f4736b502060133c338f3962038162996f5",
+   [
+    "Porc/BoundedCore.lean",
+    "Porc/CoreFormula.lean"
+   ]
+  ],
+  "Porc/ManyExists.lean": [
+   "8c9ae34c87833f3956e650a10ae99a10ded0b938cde41958b30e94535ee8b78c",
+   [
+    "Porc/ManyBound.lean",
+    "Porc/ManySplit.lean"
+   ]
+  ],
+  "Porc/ManySplit.lean": [
+   "64d77524d72678109a0180cefee318c810625b65e998a0792081e7625adfc783",
+   [
+    "Porc/CoreFormula.lean"
+   ]
+  ],
+  "Porc/ManyUnique.lean": [
+   "4d939a1f54f6a76ab1944fd612e774c8aa48392d808ab6a2d3788360ed9f046e",
+   [
+    "Porc/CoreFormula.lean",
+    "Porc/CoreClass.lean"
+   ]
+  ],
+  "Porc/MatrixJoin.lean": [
+   "41596d46d6a5149f64a16a265d1acddb86c74602060b68375a71138d31c372c6",
+   [
+    "Porc/RegroupJoin.lean",
+    "Porc/Main.lean"
+   ]
+  ],
+  "Porc/MatrixRecovery.lean": [
+   "4f5d45248409e0fc5c8ebdd863a1debc8078e7ff82a6f213ef82ce087c6344a4",
+   [
+    "Porc/Admissible.lean"
+   ]
+  ],
+  "Porc/MatrixSum.lean": [
+   "c59d231b857528af54d02c901c4b1ebe85ffe40aefad6b97665a979ea7551a28",
+   [
+    "Porc/Exponential.lean",
+    "Porc/Ordered.lean"
+   ]
+  ],
+  "Porc/Measurement.lean": [
+   "5a310c6f5f742937cdccc26e23b14d2cb3399acc6d6e76d34cea3eae6924b8b7",
+   [
+    "Porc/GroupHistogram.lean",
+    "Porc/Cocycle.lean",
+    "Porc/LabelledMass.lean",
+    "Porc/Product.lean"
+   ]
+  ],
+  "Porc/Model.lean": [
+   "071376eb7e92051baf60606b06539411fccc595b0081756d72f12411095802bd",
+   [
+    "Porc/Top.lean"
+   ]
+  ],
+  "Porc/ModelMass.lean": [
+   "8749892c35bed9c522568c2457a27fed2a26b806f570b03040edb83767b686b8",
+   [
+    "Porc/Surjections.lean",
+    "Porc/Measurement.lean"
+   ]
+  ],
+  "Porc/ModelTests.lean": [
+   "34ce8d02e71eb33ad7b7d2056e35717a584e8aca06525a02304b3c8827a7fa64",
+   [
+    "Porc/ModelMass.lean",
+    "Porc/Quadratic.lean"
+   ]
+  ],
+  "Porc/Moments.lean": [
+   "276f3d544de4d94fdc2012ed2c1d9a0a5ffa30d779296fd8cdb9238efd5384e1",
+   [
+    "Porc/Admissible.lean"
+   ]
+  ],
+  "Porc/Monomial.lean": [
+   "4d3488abbcfbcc609717611a181ea3f2eb405d5369ba1e1ac277a4a306c9239a",
+   [
+    "Porc/Abelian.lean"
+   ]
+  ],
+  "Porc/Obstruction.lean": [
+   "2e7b98e7f05c977fbef99be29549dd6382e8da60f273dc59f706c452d4387d1a",
+   [
+    "Porc/Admissible.lean"
+   ]
+  ],
+  "Porc/OneFiber.lean": [
+   "b00928a942fa673566f569b9473c9336e20e3b014b220e8deb6b45555c124fce",
+   [
+    "Porc/Realization.lean",
+    "Porc/SingleMark.lean",
+    "Porc/Excluded.lean"
+   ]
+  ],
+  "Porc/Ordered.lean": [
+   "f3a1c99e7982e8a7c7a0925100a1ec826182f099fe62ad578ad5e18d934e8ea7",
+   [
+    "Porc/GroupHistogram.lean"
+   ]
+  ],
+  "Porc/PaddedSum.lean": [
+   "9b1a81b19b4c2c8ae794745015f372d99433325ba82e3788d653fece85da0066",
+   [
+    "Porc/CoreFormula.lean"
+   ]
+  ],
+  "Porc/Peeling.lean": [
+   "da74e4fb69a95f16ccccf9de64128cc18f4316ea2fa9d734a2e0bd0e4ae4ab05",
+   [
+    "Porc/Euler.lean",
+    "Porc/RowRecovery.lean",
+    "Porc/RowExtraction.lean"
+   ]
+  ],
+  "Porc/PivotSelection.lean": [
+   "14f753f2e29bb454e1ae7e35b6cb00c29c27eee0b1d957e1f4113814a6532c6c",
+   [
+    "Porc/Tail.lean",
+    "Porc/Reconstruct.lean",
+    "Porc/ImposedRank.lean"
+   ]
+  ],
+  "Porc/Probe.lean": [
+   "a4350aa457af54d4130d9f6f5803ae747c7d63b3de33348299d80803f133489a",
+   [
+    "Porc/Cocycle.lean",
+    "Porc/Model.lean",
+    "Porc/Weights.lean"
+   ]
+  ],
+  "Porc/Product.lean": [
+   "0f03343ee1ef6f7af98b6a9ef60286f26b4ada28f07ab924845d75fc8800644c",
+   [
+    "Porc/Moments.lean",
+    "Porc/Gaussian.lean"
+   ]
+  ],
+  "Porc/ProfileCover.lean": [
+   "53558b3f2fcefe2a208c7b85878dab0f7115b4568b64068c71e587420d8f7929",
+   [
+    "Porc/Profiles.lean",
+    "Porc/CentralEncode.lean"
+   ]
+  ],
+  "Porc/Profiles.lean": [
+   "fb08844e0054de6fdf24dac9c34d97f647164f065e31eaae527b39ff635efc62",
+   [
+    "Porc/SimsEncode.lean",
+    "Porc/FrameEncode.lean"
+   ]
+  ],
+  "Porc/Quadratic.lean": [
+   "1f70109da4e05893bd95a716b44a06a0dacf0fea1befd240211b189b7bf2f956",
+   [
+    "Porc/Probe.lean"
+   ]
+  ],
+  "Porc/QuotientSum.lean": [
+   "c7b0ca1e757c913c796fddf4956794cf53fd6afde6196ec25fa1c4cc5bdd3229",
+   [
+    "Porc/OneFiber.lean",
+    "Porc/SingleQuotient.lean",
+    "Porc/Fibers.lean"
+   ]
+  ],
+  "Porc/RationalSystem.lean": [
+   "26b357a530bd9a962051ed9af5fbfd2354bd57d9419506421b77cff0d6af549a",
+   [
+    "Porc/Admissible.lean"
+   ]
+  ],
+  "Porc/RawCoordinates.lean": [
+   "a5f6beb1f1a04078326e9e83a2535ff37742639b49fe4802961ca333022efc4c",
+   [
+    "Porc/CoordinateBridge.lean",
+    "Porc/DiagonalTop.lean"
+   ]
+  ],
+  "Porc/Realization.lean": [
+   "8ab1ea12b25ad2a23c338eb49f0006c1d317ca45480c9e0312e99babb9b2522a",
+   [
+    "Porc/Endpoints.lean",
+    "Porc/GroupHistogram.lean"
+   ]
+  ],
+  "Porc/Recognition.lean": [
+   "f5272a94d8361c2927396a96eddd9bba76167f56299b8af8ed37c6124b67a706",
+   [
+    "Porc/Model.lean"
+   ]
+  ],
+  "Porc/Reconstruct.lean": [
+   "2f073066893364cfe20ce79a42b6a0a9c8a94ceac4d42cbef5d4b4de775e3af8",
+   []
+  ],
+  "Porc/Reduction.lean": [
+   "5d7ed5382177b1bba56090cb7e556e387a7171c10dbfb33776a282ed4e2474a3",
+   [
+    "Porc/Extraction.lean",
+    "Porc/Measurement.lean",
+    "Porc/MatrixSum.lean"
+   ]
+  ],
+  "Porc/Regroup.lean": [
+   "343cbe14ccc3d86661e49f64e98740d53c52d973f40e7fc9631fd1673ca4ab22",
+   [
+    "Porc/Measurement.lean",
+    "Porc/ExactMass.lean"
+   ]
+  ],
+  "Porc/RegroupJoin.lean": [
+   "2984ec5bbd98600ee08154d50a523af910d8de3e8ddcb7cca920da33d29fb4d2",
+   [
+    "Porc/FrameJoin.lean"
+   ]
+  ],
+  "Porc/Repeat.lean": [
+   "41213e2ba70405527dc1a6c76feb46a872bec95dc1b6b1c8f867871cb9038491",
+   [
+    "Porc/Kernel.lean"
+   ]
+  ],
+  "Porc/RepeatRow.lean": [
+   "56713ca0cf68d7bb77ecc811a9829c3d3f71e463ffc52bc50ab168f9f9c08c4f",
+   [
+    "Porc/RowRecord.lean",
+    "Porc/RepeatWeight.lean",
+    "Porc/SingleLift.lean"
+   ]
+  ],
+  "Porc/RepeatWeight.lean": [
+   "aec2db0676420fb8ad832a8df87e5907db34260d21f8f0c8a12e531c1f3e9f7a",
+   [
+    "Porc/Repeat.lean",
+    "Porc/SplitWeight.lean"
+   ]
+  ],
+  "Porc/Rounding.lean": [
+   "e4f770d88eaa320dc0da94ba6df9cf288abda6f0cba444474e82ca88a304ae96",
+   []
+  ],
+  "Porc/RowAssembly.lean": [
+   "b7a52ead97ffc89b3bf535f14c6812ad390688aaa65a8dabdeef38ae505d09f2",
+   [
+    "Porc/CoreSum.lean",
+    "Porc/QuotientSum.lean",
+    "Porc/RowCatalogue.lean",
+    "Porc/InvariantHeight.lean",
+    "Porc/SmallCore.lean",
+    "Porc/RepeatRow.lean"
+   ]
+  ],
+  "Porc/RowCatalogue.lean": [
+   "c14a1b4f4d78ccef4686f6267f818ac8b5b8c445eb5da345f70669d560233e45",
+   [
+    "Porc/Catalogue.lean",
+    "Porc/RowRecord.lean",
+    "Porc/Fibers.lean"
+   ]
+  ],
+  "Porc/RowExtraction.lean": [
+   "8988ed5f59c0c810e56505309326665da6d49aec0b11c7c5bd832c15420b081e",
+   [
+    "Porc/Rounding.lean",
+    "Porc/Admissible.lean"
+   ]
+  ],
+  "Porc/RowRank.lean": [
+   "6eb54a4e9fc53146d74464529e4da2186b7ebfa3e8b67f44625812b1a7d060cd",
+   [
+    "Porc/Shift.lean"
+   ]
+  ],
+  "Porc/RowRecord.lean": [
+   "88cee0229189cb8243f58de911dddc60c2c97b32d0c2a66b7af931ffcc52b02e",
+   [
+    "Porc/OneFiber.lean",
+    "Porc/Support.lean",
+    "Porc/TopBound.lean"
+   ]
+  ],
+  "Porc/RowRecovery.lean": [
+   "26c6f6ac3bdd14181c3d0fcb22de30f44c9559bf74b14e5814b32f61833ebd96",
+   [
+    "Porc/RowRank.lean",
+    "Porc/RationalSystem.lean",
+    "Porc/SingleMark.lean",
+    "Porc/RowExtraction.lean"
+   ]
+  ],
+  "Porc/Saturation.lean": [
+   "1ed64e4c94fcbc1c5653bc799fcc954f39f293a6e61630081a07daada74e238b",
+   [
+    "Porc/Exhaustion.lean",
+    "Porc/ModelTests.lean",
+    "Porc/Commutator.lean",
+    "Porc/LabelDimensions.lean",
+    "Porc/DiagonalTop.lean"
+   ]
+  ],
+  "Porc/Shift.lean": [
+   "5bacf16ea64850b70c9ea0e1aa13066c540d93dc26f51ee3bbec5682259aff9a",
+   []
+  ],
+  "Porc/ShortLifts.lean": [
+   "d31d897c9565ad01de53572d169242de868ddb18d48d2cce6f00a0f483e96d7e",
+   [
+    "Porc/Defect.lean"
+   ]
+  ],
+  "Porc/SimsActions.lean": [
+   "77c4c98506bfe5608c92d46780d5761ce3b2efe32860f7c671feff5a173842f7",
+   [
+    "Porc/SimsLine.lean",
+    "Porc/Reconstruct.lean",
+    "Porc/CyclicRank.lean"
+   ]
+  ],
+  "Porc/SimsCompress.lean": [
+   "71a6fe5ff0e79a112853375013f5321f53441d5eb62fbc1ee65fdd7311a25833",
+   [
+    "Porc/SimsMap.lean",
+    "Porc/Reconstruct.lean",
+    "Porc/Compression.lean",
+    "Porc/Tail.lean"
+   ]
+  ],
+  "Porc/SimsEncode.lean": [
+   "f29d1bb12156991dc1dd50376930c04800844d1e6ba4d634a6335ea2deb5a618",
+   [
+    "Porc/SimsCompress.lean",
+    "Porc/SimsActions.lean",
+    "Porc/Tail.lean"
+   ]
+  ],
+  "Porc/SimsLayer.lean": [
+   "569f8c8732152e5485e9c45d271f18052676c8490094f2b40a66f21c929c22df",
+   [
+    "Porc/Reconstruct.lean",
+    "Porc/CyclicRank.lean"
+   ]
+  ],
+  "Porc/SimsLine.lean": [
+   "180dc8f65f139eef4cd53827da2d5aabcc1df90c67d07ea06417278217598af1",
+   [
+    "Porc/SimsPair.lean",
+    "Porc/SimsLayer.lean"
+   ]
+  ],
+  "Porc/SimsMap.lean": [
+   "80bfe74c611bc2d91c7831622774222f5d3356192173f7c469f9611dcbc60882",
+   [
+    "Porc/Denominator.lean",
+    "Porc/Reconstruct.lean",
+    "Porc/CyclicRank.lean"
+   ]
+  ],
+  "Porc/SimsPair.lean": [
+   "3046fba4fc15a1fc48c1f24b235daa54e4a17d087047ded156ada6077665ad54",
+   [
+    "Porc/SimsTrunc.lean"
+   ]
+  ],
+  "Porc/SimsTrunc.lean": [
+   "a5db2052fd7e2a6965ab259252b9adbbd4e9af382a7a2f3ab327b47d6bb0ca14",
+   [
+    "Porc/Reconstruct.lean"
+   ]
+  ],
+  "Porc/SingleLift.lean": [
+   "9abe37f50bde9891bd84a6e880c51372b380251be06683fdf1475dfe8eccda18",
+   [
+    "Porc/OneFiber.lean",
+    "Porc/DirectProduct.lean",
+    "Porc/Repeat.lean"
+   ]
+  ],
+  "Porc/SingleMark.lean": [
+   "68e37926cfa66904de5130b772f1edd5f39880ca7f8fef711bbd9c05d590eaa7",
+   [
+    "Porc/Gaussian.lean",
+    "Porc/RowExtraction.lean",
+    "Porc/Shift.lean"
+   ]
+  ],
+  "Porc/SingleQuotient.lean": [
+   "da00329c04f9a9dff6a27ef633684a591aaadeed77486d2aad806b1e679e0419",
+   [
+    "Porc/Realization.lean",
+    "Porc/Excluded.lean"
+   ]
+  ],
+  "Porc/SmallActions.lean": [
+   "05bcbdfbbbb63bd1d34b25773bd9a871e354bccad3186d81a32056569b5e76b3",
+   [
+    "Porc/CyclicRank.lean",
+    "Porc/Reconstruct.lean",
+    "Porc/Defect.lean"
+   ]
+  ],
+  "Porc/SmallArrays.lean": [
+   "bc1de801d363ab229701fe6648cf8291b47bab1fa2b04e5f2d7e3314ef942259",
+   [
+    "Porc/SmallComms.lean",
+    "Porc/SmallActions.lean",
+    "Porc/CentralPowers.lean",
+    "Porc/PivotSelection.lean"
+   ]
+  ],
+  "Porc/SmallComms.lean": [
+   "d55e50b3b623eb088a49cfb6747326822ac9a15c3c6c2ee3f1ca23a1ff22d697",
+   [
+    "Porc/CentralCost.lean"
+   ]
+  ],
+  "Porc/SmallCore.lean": [
+   "3ad1423f224f2ac702505b118f2d7835eb548710a0c9f1720c00f5a0d7ba10d5",
+   [
+    "Porc/BoundedCore.lean",
+    "Porc/OneFiber.lean",
+    "Porc/Repeat.lean"
+   ]
+  ],
+  "Porc/SmallCost.lean": [
+   "be0fd5e0fe457b7f252ec3a75e0bc9fc0851f7203575c1b0accc74ccdba5c084",
+   [
+    "Porc/CentralCost.lean",
+    "Porc/CyclicRank.lean"
+   ]
+  ],
+  "Porc/SmallEncode.lean": [
+   "f76881414614f9fddbc6aa27344519bc678b207ced40766bff9688c39da6dadc",
+   [
+    "Porc/SmallLaws.lean",
+    "Porc/SmallFixed.lean",
+    "Porc/CentralEncode.lean",
+    "Porc/KeepCenter.lean",
+    "Porc/SpanLifts.lean",
+    "Porc/SmallCost.lean"
+   ]
+  ],
+  "Porc/SmallFixed.lean": [
+   "9e7a1a04b0df0babcbf10be8f95814cadd2e5ff95f31e2def38870346c2ea1f5",
+   [
+    "Porc/CentralLaws.lean",
+    "Porc/CentralPowers.lean",
+    "Porc/KeepCenter.lean",
+    "Porc/PivotSelection.lean",
+    "Porc/SmallArrays.lean"
+   ]
+  ],
+  "Porc/SmallLaws.lean": [
+   "39a44852fcdc7ad23ba6ff1aa35364dddeac27075de0b10b164679074cfc6019",
+   [
+    "Porc/CentralLaws.lean"
+   ]
+  ],
+  "Porc/SpanLifts.lean": [
+   "aeb2eeb98c63830b0d8da5e35053f53b6f44be863461f28cfd7622558cd4733e",
+   [
+    "Porc/Defect.lean",
+    "Porc/ShortLifts.lean"
+   ]
+  ],
+  "Porc/SplitWeight.lean": [
+   "a6c2c19b9e6aab68c1eaa675b02a8fbe0fab1f18b0ca1de6a29ed5332210e7d5",
+   [
+    "Porc/Realization.lean",
+    "Porc/TopBound.lean"
+   ]
+  ],
+  "Porc/Statement.lean": [
+   "88bb2d3759dc8ef5bb432e86152deffc5086649e589be046c0a9753255f02af3",
+   []
+  ],
+  "Porc/Support.lean": [
+   "8ec0d7ff22a30d8319f26aed68083805d9a979e8f5fb8475fe05f28136785885",
+   [
+    "Porc/Measurement.lean",
+    "Porc/Denominator.lean"
+   ]
+  ],
+  "Porc/Surjections.lean": [
+   "00a3238729f8f3f6da52380bc4d20659ce20898bd4f130655b2daefe9c737a25",
+   [
+    "Porc/Incidence.lean",
+    "Porc/GroupCount.lean",
+    "Porc/LabelledMass.lean",
+    "Porc/Model.lean"
+   ]
+  ],
+  "Porc/Tail.lean": [
+   "147d89ac824eb2bf3f2a6020b8b5e742178d8b013eaa28980041fe95451da285",
+   []
+  ],
+  "Porc/TestItem.lean": [
+   "b5555ab38fafd3af244a07c85be1b9543b40c7ca49ff3326bccd49e182665c2b",
+   [
+    "Porc/CoreFormula.lean",
+    "Porc/DimensionIso.lean",
+    "Porc/LabelDimensions.lean"
+   ]
+  ],
+  "Porc/Top.lean": [
+   "d0102004ba48d8511b15c9020875a05f8c6004d92e3a960d1bb718ce6cd4c21d",
+   []
+  ],
+  "Porc/TopBound.lean": [
+   "db3bfe80440873818949a9cc78e86a823dda96f9e6a730daece189415b46d4f6",
+   [
+    "Porc/Top.lean",
+    "Porc/Denominator.lean"
+   ]
+  ],
+  "Porc/Truncation.lean": [
+   "92f5613f1ea8239e7f9df45e11dc1b97f48206b3648b6df5a8bede6f9c768ac5",
+   [
+    "Porc/Peeling.lean",
+    "Porc/Tail.lean"
+   ]
+  ],
+  "Porc/TwoCuts.lean": [
+   "40152e9d01e1c90d0e780db5758fb1466fdf0c59471402454c1682f24dc102fd",
+   [
+    "Porc/Reconstruct.lean",
+    "Porc/Defect.lean"
+   ]
+  ],
+  "Porc/Variation.lean": [
+   "336ad95bb5a406645089afbb4c03333f80af717b1d2540300069f09b94bd2a87",
+   [
+    "Porc/Reconstruct.lean",
+    "Porc/Automorphism.lean"
+   ]
+  ],
+  "Porc/Weights.lean": [
+   "385fd273797fab2ce067420c66cc2d4444af14d3eec7f66c9d487dd7b34b7c44",
+   []
+  ]
+ },
+ "name": "replay-8491d75a4ac9",
+ "roots": [
+  "Porc.lean",
+  "Porc/Approximation.lean"
+ ]
+}

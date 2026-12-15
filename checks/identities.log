@@ -1,0 +1,13 @@
+Tue Dec 15 14:13:54 UTC 2026
+[build-host]
+da150c6971613a91151ba1e6ffd8d0c6fbf853e73b5b37bd800edd62dcc57157  draft/identities.py
+expanded shifts pass, gap polynomial -(2*x - 1)*(4*x**3 - 6*x**2 + 5*x - 1)/(16*(x - 1))
+single-mark comparisons 3600 Gaussian and correction tests 5000
+projective rank tests 3 169 incidences 52
+projective rank tests 5 961 incidences 186
+projective rank tests 7 3249 incidences 456
+projective rank tests 11 17689 incidences 1596
+projective rank tests 13 33489 incidences 2562
+all normalized frames tested for every affine parameter at odd primes below 500
+PASS
+Tue Dec 15 14:13:56 UTC 2026

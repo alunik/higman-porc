@@ -1,0 +1,14 @@
+axiom propext
+axiom Quot.sound
+axiom Classical.choice
+theorem Porc.eventual_failure type 2878994 term 17500439
+theorem Porc.finitely_many_PORC type 17500693 term 17500713
+theorem Porc.disproof type 17500716 term 17500732
+theorem OMA.S_higman_porc_conjecture.not_main type 17500734 term 17500735
+theorem Porc.Approx.mem_errors_iff type 17500794 term 17500966
+theorem Porc.Approx.theorem25 type 17559495 term 17559496
+theorem Porc.Approx.leading_term type 17586870 term 17587973
+theorem Porc.Approx.leading_comparison type 17595053 term 17595120
+theorem records 79114
+export SHA256 54444b2f08f0c3299dbfa1bc85bbc677da1bab235aca6dfcfeefc1b832b34c88
+EXPORT AUDIT VERIFIED

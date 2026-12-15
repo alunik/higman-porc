@@ -1,0 +1,399 @@
+\section{A large scalar quotient}\label{sec:sparse}
+
+For a marked group $(G,g)$ of length $n$ and $\lambda\in k^\times$,
+consider the series
+\[
+ 1\le C_{\lambda^2}\le K_\lambda\le G.
+\]
+On the top factor $g$ acts as $\lambda$, and on the bottom factor it
+acts as $\lambda^2$. Write
+\[
+ r_\lambda=r_\lambda(G)=\ell(K_\lambda/C_{\lambda^2})
+           =n-e_\lambda-\dim C_{\lambda^2}.
+\]
+We want the top factor to have length greater than $n/2$ and the
+middle factor to have bounded length. By increasing the bound on the
+middle factor we can save any prescribed multiple of $n^2$ in the
+exponent of the exceptional count.
+
+\begin{thm}\label{thm:tail}
+For every $A>0$ there are integers $B,N$ such that, for $n\ge N$ and
+every prime $p>n+1$, at most $p^{2n^3/27-An^2}$ isomorphism classes
+of marked groups of order $p^n$ admit no $\lambda\in k^\times$ with
+\begin{equation}\label{eq:large}
+                  e_\lambda>n/2,\qquad r_\lambda\le B.
+\end{equation}
+The same bound holds for their total mass.
+\end{thm}
+
+There is at most one such $\lambda$, since $\sum_a e_a\le n$.
+The assertion about mass follows from $w(G)\le1$. We can also
+multiply the mass of each group by any fixed product of sums
+$\sum_{a\in k^\times}p^{j m_a}$ with $j\ge0$ fixed. Indeed, each sum
+is at most $(p-1)p^{j(n+1)}$, so we can apply the theorem with $A+1$
+and increase $N$.
+
+To see where the exponent comes from, put
+\[
+ \Phi=\Phi(G),\quad V=G/\Phi,\quad W=G',\quad
+ d=\dim V,\quad w=\ell(W).
+\]
+The remaining length is
+\[
+ \delta=\ell(\Phi/W)=n-d-w.
+\]
+Write $P$ for the action of $g$ on $V$ and $N_d=\binom d2$.
+The commutators of $d$ generators take their values in $W$, giving
+at most $p^{wN_d}$ choices. On the triangle $d,w\ge0$, $d+w\le n$,
+the cubic term $wd^2/2$ has its maximum $2n^3/27$ at $d=2n/3$, $w=n/3$. If we
+specify the law of $W$ and the actions of the generators on $W$
+independently, further cubic terms enter the count.
+
+We first show that away from a neighbourhood of these proportions
+there is a cubic saving even after allowing for the actions.
+The argument uses the method of Sims \cite{Sims} and the optimization
+of Su and Xia \cite[Proposition~3.5]{SX}. We give the count in detail
+to keep the estimates uniform in $p$. For the remaining groups put
+\[
+ C=\Omega_1(Z(G)\cap W),\qquad u=\ell(W/C),
+\]
+where $\Omega_1$ on an abelian group denotes the subgroup killed by
+$p$. This $C$ is characteristic. Since $G'\le D(G)$, its
+$\lambda^2$-eigenspace lies in $C_{\lambda^2}(G)$.
+Section~\ref{sec:central} bounds $\ell(\Phi/C)=u+\delta$ outside
+an exceptional set of the required size. Section~\ref{sec:eigenspace}
+then compares the actions of $g$ on $V$ and $C$ to finish the proof
+of Theorem~\ref{thm:tail}.
+
+\subsection{Coordinates for the group}
+
+Choose lifts $x_1,\ldots,x_d$ of an ordered basis of $V$. They
+generate $G$ by the Frattini property. Take a series
+\[
+ W=W_1>W_2>\cdots>W_{w+1}=1,\qquad
+ |W_j/W_{j+1}|=p,\qquad [G,W_j]\le W_{j+1}.
+\]
+The series can refine any prescribed chain of $G$-normal subgroups
+in $W$. Indeed, in each successive quotient a nontrivial normal
+subgroup meets the centre nontrivially, so we can insert a central
+subgroup of order $p$. Choose $w_j\in W_j$ generating the $j$th
+factor. Every element of $W$ has a unique expression
+$w_1^{t_1}\cdots w_w^{t_w}$ with $0\le t_j<p$, by passage down the
+series.
+
+In $G/W$ let $p^{a_i}$ be the order of the image of $x_i$ modulo
+the images of $x_{i+1},\ldots,x_d$. Then $\sum_i a_i=n-w$ and
+every element of $G$ has a unique expression
+\[
+ x_1^{b_1}\cdots x_d^{b_d}w_1^{t_1}\cdots w_w^{t_w},
+ \qquad 0\le b_i<p^{a_i},\quad 0\le t_j<p.
+\]
+We always give elements by these ordered words. The power data
+consist of the $a_i$, the words for $x_i^{p^{a_i}}$ in the later
+$x$'s and $W$, and the words for $w_j^p$ in the later $w$'s.
+There are $p^{O(n^2)}$ choices, since each word has at most $p^n$
+possibilities and each $a_i$ lies between $0$ and $n$. We can include
+the $p$th powers of any selected $x_i$ in this estimate. Put
+\[
+ A_i(v)=x_i v x_i^{-1}\quad(v\in W),\qquad
+ c_{ij}=[x_i,x_j]\quad(i<j).
+\]
+
+\begin{lem}\label{lem:records}
+The power data, the commutators $[w_i,w_j]$ and $c_{ij}$, and the
+images $A_i(w_j)$ determine $G$ up to an isomorphism respecting
+the chosen generators. If the last $w-x$ letters of $W$ generate a
+subgroup of $Z(W)$, the number of possible laws on $W$ in these
+coordinates is at most
+\begin{equation}\label{eq:law}
+                       p^{w\binom{x}{2}+O(n^2)}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Given two realizations, pair corresponding generators in their direct
+product. In the subgroup on the paired $w$'s each successive tail is
+normal in the preceding one, since conjugation by the preceding letter
+multiplies each later letter by a word in the tail. The paired powers
+give relative orders at most $p$. Thus this subgroup has order at most
+$p^w$ and projects onto both copies of $W$. It is the graph of an
+isomorphism. This proves the claim about the law of $W$, since only
+the $\binom x2$ commutators among the first $x$ letters need be given
+in addition to the powers.
+
+Identify the two copies of $W$ by this isomorphism. The paired $x_i$
+normalize the diagonal $W$ by the action data. Modulo this diagonal
+they commute, and the relative power relations bound the order of the
+quotient they generate by $\prod_i p^{a_i}=p^{n-w}$. The subgroup on
+all paired generators therefore has order at most $p^n$. Both
+projections are onto, giving the required isomorphism.
+\end{proof}
+
+We may use $\Phi$ in place of $W$ in this argument, in which case all
+$a_i=1$. To determine the marked group we include the images under
+$g$ of the chosen generators. This gives at most $p^{n^2}$ choices,
+as $d+\ell(W)\le n$ and $d+\ell(\Phi)=n$. Images of
+generators in a $g$-invariant tail are written in that tail alone.
+
+We count only data that occur in groups. For each isomorphism class
+we may choose one set of generators with the properties we require.
+By the lemma the resulting lists distinguish the classes, so we need
+no factor for the choice of a series or generators. When choosing the
+data in stages we bound the number of possibilities at each stage
+for any given earlier choices. In particular we can compare all
+possibilities with one realization of the earlier choices and count
+the possible differences at the current stage.
+
+\subsection{The equations from three generators}
+
+Write $A_x$ for conjugation by $x$ on $W$. We shall use the same
+identity in two ways, first to recover actions from commutators and then
+to bound the number of commutators with the actions given. For
+$x,y,z\in G$ put $r=[x,y]$ and $t=[x,z]$. Then
+\begin{equation}\label{eq:collect}
+ A_x([y,z])=[ry,tz]=r A_y(t)[y,z] A_z(r)^{-1}t^{-1}.
+\end{equation}
+In particular, fix the law on $W$ and all the $A_i$.
+Two choices of $c_{ij}$ induce the same conjugation $[A_i,A_j]$
+on $W$, so they differ by $z_{ij}\in Z(W)$. For distinct $i,j,l$
+apply \eqref{eq:collect} with $x=x_i$, $y=x_j$ and $z=x_l$.
+Cancelling the common factors and writing $Z(W)$ additively gives
+\begin{equation}\label{eq:commdiff}
+ (A_i-1)z_{jl}-(A_j-1)z_{il}+(A_l-1)z_{ij}=0,
+ \qquad z_{ji}=-z_{ij}.
+\end{equation}
+If the differences in row $i$ are central in $G$,
+then $A_i$ fixes every difference away from that row.
+
+\section{The number of generators}\label{sec:sims}
+
+We begin the proof of Theorem~\ref{thm:tail} by locating the values of
+$d$ and $w$ for which we need a more precise count.
+
+\begin{prop}\label{prop:balanced}
+Fix $0<\eta<1/10$. There is a $\gamma>0$ such that, for all sufficiently
+large $n$ and every prime $p>n+1$, at most $p^{(2/27-\gamma)n^3}$
+isomorphism classes of marked groups of order $p^n$ lie outside the
+range
+\begin{equation}\label{eq:balanced}
+          d\ge n/2,\qquad |w-d/2|\le\eta d,\qquad \delta\le\eta d.
+\end{equation}
+\end{prop}
+
+Put
+\[
+ W_*=[G,W]W^p,\qquad E=W/W_*,\qquad b=\dim E.
+\]
+In $G/W_*$ the derived group is central of exponent dividing $p$,
+so commutation is bilinear and $p$th powers are central. We obtain
+an alternating map
+\[
+                       \beta\colon V\times V\longrightarrow E
+\]
+whose values span $E$. Let $s$ be the least dimension of a subspace
+$U\le V$ on which the values still span $E$. Take the first $s$
+basis vectors of $V$ to span such a $U$.
+
+The significance of $s$ is that we can omit the actions of the last
+$d-s$ generators on $W$, as well as the commutators between letters
+of $W$.
+When $s$ is large this omission saves less. We shall then use the
+fact that the commutators among any few generators occupy a small
+subspace of $E$. The following lemma gives this bound and also
+provides a convenient basis for $U$.
+
+For $T\le V$ write $E_T$ for the span of $\beta(T,T)$.
+
+\begin{lem}\label{lem:blocks}
+For every $T\le V$ we have
+\[
+                  \dim E_T\le b-s+\dim T+1.
+\]
+If $s\ge2$, there is a $v\in U$ such that
+$\beta(v,-)|_U$ has rank $s-1$.
+\end{lem}
+
+\begin{proof}
+Among the subspaces $L$ containing $T$ with $E_L=E$, choose
+one of least dimension. Put $r=\dim L-\dim T$. For $v\in L$ put
+\[
+       B_v=\{f\beta(v,-)|_L\mid f\in E^*,\ f(E_T)=0\}\le L^* .
+\]
+We claim that some $B_v$ has dimension at least $r-1$. We may
+assume $r\ge2$. For each nonzero $\alpha\in L^*$ vanishing on $T$,
+the hyperplane $\ker\alpha$ contains $T$. By minimality of $L$
+there is a nonzero $f\in E^*$ vanishing on $E_{\ker\alpha}$.
+On $L$ the alternating form $f\beta$ is nonzero but vanishes on
+$\ker\alpha\times\ker\alpha$. Thus it has the form
+$\alpha\wedge\gamma$ with $\gamma$ independent of $\alpha$, as
+we see in a basis beginning with a vector outside $\ker\alpha$.
+
+Whenever $\alpha(v)=0$ and $\gamma(v)\ne0$, we have $\alpha\in B_v$.
+This accounts for a fraction $(p-1)/p^2$ of the vectors $v$ for
+each of the $p^r-1$ choices of $\alpha$. Consequently
+\[
+ \frac1{|L|}\sum_{v\in L}(|B_v|-1)
+       \ge(p^r-1)\frac{p-1}{p^2}>p^{r-2}-1,
+\]
+which proves the claim. Now $b-\dim E_T\ge r-1$ and
+$\dim L\ge s$, proving the first assertion. For the second take
+$T=0$ and $L=U$. Then $\dim B_v$ is the rank of $\beta(v,-)|_U$.
+A vector attaining rank at least $s-1$ is nonzero and lies in
+the kernel, so the rank is exactly $s-1$.
+\end{proof}
+
+\subsection{Recovering the law of the derived group}
+
+First we claim that $H=\langle x_1,\ldots,x_s\rangle$ satisfies
+$H'=W$. In fact $W=H'[G,W]W^p$ by our choice of $U$, and this
+equality suffices for any subgroup $H$ of $G$. Induct on $|G|$.
+If $W\ne1$, choose $N\le Z(G)\cap W$ of order $p$.
+Induction in $G/N$ gives $W=H'N$. Every conjugate of $H$ lies in
+$HW=HN$, so every conjugate of $H'$ lies in $(HN)'=H'$. Now $H'$
+is normal and $W/H'$ is central of exponent dividing $p$ in $G/H'$.
+Thus $[G,W]W^p\le H'$ and the claim follows.
+
+Suppose $W\ne1$, so $s\ge2$. We can choose the basis of $U$ so that
+the $s-1$ commutators
+\[
+                    [x_1,x_2],\ldots,[x_1,x_s]
+\]
+have independent images in $E$. Indeed, take the vector $v$
+of Lemma~\ref{lem:blocks} first and complete it to a basis
+of $U$ arbitrarily. The argument for $H'=W$ applies to the
+new lifts as well.
+
+Choose the series through $W_{b+1}=W_*$. Take
+$w_j=[x_1,x_{j+1}]$ for $1\le j<s$ and complete their images to a
+basis of $E$ by further commutators of the first $s$ generators.
+Use these commutators as $w_s,\ldots,w_b$. Such a series exists
+since $E$ is central in $G/W_*$. Include the indices of the chosen
+pairs in the data, at a cost of at most $2b$ parameters since $s<p$.
+
+\begin{lem}\label{lem:first-actions}
+The power data, the chosen pairs and all the $c_{ij}$ determine $G$
+with its chosen generators once we give the following conjugations
+on $W$, recorded as words for $[x_i,w_j]$. For $1\le j<s$ take
+$1\le i\le j+1$. For $s\le j\le w$ take $1\le i\le s$.
+The conjugations require at most
+\[
+ s\left(\binom w2-\binom b2\right)-(w-b)\binom{s-1}2
+\]
+scalar parameters.
+\end{lem}
+
+\begin{proof}
+Each $[x_i,w_j]$ belongs to $W_{j+1}\cap W_*$. Giving all the first
+$s$ actions would cost $s\sum_{\nu=b+1}^w(\nu-1)$ parameters.
+On $w_j$ for $j<s$ we omit $s-j-1$ words of length $w-b$,
+giving the asserted bound.
+
+Pair the generators in two realizations of the data and denote
+the pairs by $X_i,v_j$. Put
+\[
+ J=\langle X_1,\ldots,X_s\rangle,\qquad
+ S_j=\langle v_j,\ldots,v_w\rangle,\qquad S_{w+1}=1.
+\]
+Write $S=S_1$ and $T=S_{b+1}$.
+The recorded actions show that $J$ normalizes $S_j$ for $j>b$.
+For $j\le b$ the letter $v_j$ is a commutator in $J$, so $S\le JT$.
+
+Work first in $JT/T$. For $1\le j\le l\le b$ both factors of
+the commutator $v_j$ commute with $v_l$ by the given actions.
+Thus $S/T$ is abelian. We show in order of increasing $j\le b$
+that every $X_i$ with $i\le s$ commutes with $v_j$ in this quotient.
+Indeed, write $v_j=[Y,Z]$ using its chosen pair. Both $Y$ and $Z$
+centralize the earlier letters by induction and the others by the
+records. Also $[X_i,Y]$ and $[X_i,Z]$ lie in $S/T$ by the recorded commutators
+and their inverses. Equation~\eqref{eq:collect} now gives
+$X_i v_j X_i^{-1}=v_j$ in $JT/T$. It follows that $J$ normalizes
+every $S_j$, and $J'\le S$ since the commutators of its generators
+are in $S$.
+
+Let $K$ be the kernel of projection of $S$ onto the first copy of $W$.
+The image of $J'$ is $H'=W$, so $S=J'K$. In $S/[S,K]$ the image
+of $K$ is central. Hence the images of all $S_j$ are normal there,
+since $J'$ normalizes them. The paired power words give successive
+indices at most $p$, so $|S/[S,K]|\le p^w$. But this quotient
+still maps onto $W$. Thus $K=[S,K]$, whence $K=1$ by nilpotence
+of $S$. We have $S=J'$ and $|S|=p^w$.
+
+Every remaining $X_i$ normalizes $J$ since its commutators with
+$X_1,\ldots,X_s$ belong to $S\le J$. Hence all $X_i$ normalize $S$.
+Modulo $S$ they commute and their relative powers bound the order
+of the quotient by $p^{n-w}$. Both projections of the group on the
+paired generators are onto groups of order $p^n$, proving the claim.
+\end{proof}
+
+\subsection{The cubic saving}
+
+\begin{proof}[Proof of Proposition~\ref{prop:balanced}]
+Throughout we count parameters in the base-$p$ logarithm. The power
+data, the marked automorphism and the choices of $d,w,b,s$ contribute
+$O(n^2)$ in total. All implied constants are independent of $p$.
+The abelian case already has this bound, so suppose $W\ne1$.
+
+Partition the $d$ generators consecutively into $O(n^{1/3})$ sets of size at
+most $a=\lceil n^{2/3}\rceil$. For each pair of sets, allowing the
+two to coincide, let $T$ be the span of their images in $V$. Record
+$E_T$ by giving a basis in the coordinates on $E$. We can pad this
+basis with zeros, so each pair costs at most $b^2$ parameters and
+the total cost is $O(n^{8/3})$.
+
+The commutator of a generator from one set with a generator from
+the other has image in $E_T$. By Lemma~\ref{lem:blocks} this leaves
+at most $b-s+2a+1$ parameters for that image. A lift to $W$ costs
+$w-b$ more. The subspaces and all the commutators therefore cost
+at most
+\[
+       (w-s+2a+1)N_d+O(n^{8/3})
+              =\frac{(w-s)d^2}{2}+O(n^{8/3}).
+\]
+By Lemma~\ref{lem:first-actions} the actions require at most
+\[
+ s\left(\binom w2-\binom b2\right)-(w-b)\binom{s-1}2
+ =\frac{s(w^2-b^2)}2-\frac{(w-b)s^2}2+O(n^2).
+\]
+Thus the cubic part of the bound is
+\begin{equation}\label{eq:sims}
+                \frac{wd^2}2+\frac{s(w^2-d^2-b^2)}2
+                    -\frac{(w-b)s^2}2.
+\end{equation}
+
+If $d\ge n/2$, then $b\le w\le d$ and \eqref{eq:sims} is at most
+$wd^2/2$. We use the identity
+\[
+ \frac{2n^3}{27}-\frac{wd^2}2
+  =\frac{2\delta}{27}\bigl(n^2+n(d+w)+(d+w)^2\bigr)
+     +\frac{(d-2w)^2(4d+w)}{54}.
+\]
+Outside \eqref{eq:balanced} either $\delta>\eta n/2$ or
+$|d-2w|>\eta n$. Hence the difference is at least $\eta^2 n^3/27$.
+
+For $d\le n/2$ we have $wd^2/2\le(n-d)d^2/2\le n^3/16$.
+To bound \eqref{eq:sims} we use the quadratic maximization of
+Su and Xia \cite[proof of Proposition~3.5, p.~13, polynomial $B$]{SX}.
+The expression is nondecreasing in $w$ since $d^2+2sw-s^2\ge0$,
+so replace $w$ by $n-d$. The remaining terms involving $b$ sum to
+$sb(s-b)/2\le n^2/2$ since $s-1\le b$ by Lemma~\ref{lem:blocks}. Dividing by $n^3$ and putting
+$x=d/n$, $v=s/n$, we obtain the following upper bound apart
+from an error $O(n^{-1/3})$,
+\[
+            \frac{x^2(1-x)}2+\frac{v(1-2x)}2-\frac{v^2(1-x)}2,
+                   \qquad 0\le v\le x\le1/2.
+\]
+For $x\le2/7$ the derivative in $v$ is nonnegative even at $v=x$.
+The maximum is then $x/2-x^2\le1/16$. For $2/7\le x\le1/2$ the
+unconstrained maximum in $v$ is
+\[
+              \frac{x^2(1-x)}2+\frac{(1-2x)^2}{8(1-x)}
+                 \le\frac1{16}.
+\]
+Indeed, after clearing denominators this is
+$(2x-1)(4x^3-6x^2+5x-1)\le0$. The cubic factor is positive at
+$2/7$ and has derivative $12(x-1/2)^2+2$.
+
+Both gaps, $\eta^2/27$ and $2/27-1/16$, are positive. For
+sufficiently large $n$ the error $O(n^{8/3})$ thus leaves a cubic
+saving depending only on $\eta$.
+\end{proof}

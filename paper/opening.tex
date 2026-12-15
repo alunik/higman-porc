@@ -1,0 +1,167 @@
+\thispagestyle{plain}
+\noindent{\color{teal}\small\textsc{Research draft}\hfill 15 December 2026}
+\par\vspace{6pt}\hrule height .4pt\vspace{16pt}
+\noindent{\color{ink}\fontsize{26}{30}\selectfont Counting groups\\of prime-power order\par}
+\vspace{7pt}
+\noindent{\large\color{ink}Nilradical}\quad
+{\small\href{https://nilradical.ai}{nilradical.ai}}\par
+\vspace{12pt}
+\begingroup\small\leftskip=1.5em\rightskip=1.5em
+\noindent Let $a_n(p)$ be the number of isomorphism classes of groups of
+order $p^n$. Higman conjectured that for each $n$ this number is
+polynomial in $p$ on residue classes. We prove that this holds for
+only finitely many $n$. In fact, for all sufficiently large $n$ and
+every positive integer $M$, no rational function gives $a_n(p)$ at
+all sufficiently large primes $p\equiv1\pmod M$. We prove this
+by recovering a count of cube roots of two from the group counts.
+We also study the accuracy of polynomial approximations. Allowing both $P\in\Q[X]$
+and $M$ to vary, we take the infimum of the exponents $t$ for which
+$a_n(p)=P(p)+O(p^t)$ on the primes $p\equiv1\pmod M$. For large
+$n$ this infimum is a cubic polynomial in $n$ on each residue class
+modulo three, with least period three. We have formalized both
+results in Lean.\par
+\endgroup
+
+\begingroup
+\fontsize{11}{16}\selectfont
+\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Higman's PORC conjecture}\label{sec:intro}
+
+There are five groups of order $p^3$ up to isomorphism for every
+prime $p$. For larger powers the answer can depend on the residue
+class of the prime. In 1960 Higman \cite[\S1.1]{H} asked whether
+polynomials on residue classes suffice for every power.
+
+Write $a_n(p)$ for the number of isomorphism classes of groups of
+order $p^n$, with $a_0(p)=1$. To say that $a_n$ is \emph{polynomial
+on residue classes}, or PORC, means that there are a positive integer
+$M$ and polynomials $f_0,\ldots,f_{M-1}\in\Q[X]$ such that
+\[
+                   a_n(p)=f_{p\bmod M}(p)
+                   \qquad\text{for every prime }p.
+\]
+Both the modulus and the polynomials may depend on $n$.
+
+\begin{thm}\label{thm:main}
+There exists $n_0$ such that for every $n\ge n_0$, every $M\ge1$
+and every $f\in\Q(X)$, there are infinitely many primes
+$p\equiv1\pmod M$ at which $f$ is defined and
+\[
+                         a_n(p)\ne f(p).
+\]
+In particular, only finitely many $n$ have $a_n$ PORC.
+\end{thm}
+
+The proof gives no numerical value of $n_0$. It leaves open which
+$n$ is the first exception to Higman's conjecture. How large an error
+must a polynomial make? In Section~\ref{sec:approx} we allow both
+the polynomial and the progression to vary. The first coefficient
+in our expansion that fails to have a rational formula determines
+the quadratic term in the exponent of the error.
+
+We prove Theorem~\ref{thm:main} by contradiction. Suppose that rational formulas of the kind ruled
+out by the theorem hold at an unbounded set of indices $n$. We
+shall use these indices to recover the contributions of groups
+with prescribed generator multiplicities. The gaps between them can be arbitrarily large.
+
+Higman proved a PORC formula for the groups whose Frattini subgroup
+is central and elementary abelian \cite[Theorem~1.1.1]{H}. Evseev
+\cite[Theorem~1.1]{E} removed the elementary abelian condition.
+In the other direction, du Sautoy and Vaughan-Lee \cite{dSV}
+found a family of groups of order $p^9$ for which the number of
+immediate descendants of order $p^{10}$ is non-PORC. Such a count
+presents a difficulty. The remaining groups of the same order
+could contribute precisely the variation needed to make the
+sum PORC. We work backwards from the sum.
+
+\subsection{What can be recovered from the sum?}
+
+Call a function of primes \emph{admissible} if, for some $M\ge1$,
+it agrees with a rational function over $\Q$ at all sufficiently
+large primes $p\equiv1\pmod M$. We can add and multiply finitely
+many admissible functions, and divide by one whose rational
+representative is nonzero. We take a common multiple of their
+moduli and discard finitely many primes. At primes where the
+denominator vanishes we can assign arbitrary values to a quotient.
+Our assumption is that $a_n$ is admissible for infinitely many $n$.
+We shall never need a common modulus for all these $n$.
+
+Give each group $G$ an automorphism $g$ and weight the pair by
+the reciprocal of the order of its automorphism group. Summing
+over the possible markings up to isomorphism counts $G$ once.
+For a nonzero scalar $\lambda$ let $e_\lambda$ be the largest
+dimension of an elementary abelian quotient on which $g$ acts as
+$\lambda$. Put $m_\lambda=e_\lambda+[\lambda=1]$. Our first aim is
+to recover the mass of the pairs with a prescribed multiset of positive
+$m_\lambda$, forgetting which scalar has each multiplicity.
+The extra one accounts for the power relations, as we explain in
+Section~\ref{sec:methods}.
+
+Here is why these numbers enter the count. Consider a group of
+class two and exponent $p$ with a central subgroup of dimension
+$c$ containing the derived group. Suppose $g$ acts by $\lambda^2$
+on this subgroup and by $\lambda$ on the quotient, of dimension $d$.
+In a choice of bases, the commutators of lifts of the quotient
+basis occupy $c\binom d2$ scalar entries in the commutator
+table. Subject to $d+c=n$, the cubic part $cd^2/2$ is largest at
+$d=2n/3$, $c=n/3$, where it is $2n^3/27$. Reducing the sum $d+c$
+by one near this maximum costs about $2n^2/9$ entries. Changing
+$d$ by one while keeping $d+c$ fixed costs only order $n$.
+
+These two scales let us recover successively finer information.
+Theorem~\ref{thm:tail} shows that at any prescribed quadratic
+saving in the exponent we can keep just those pairs with a bounded
+number of factors of order $p$ left between the large scalar
+quotient and a central subgroup of weight $\lambda^2$. The groups
+we keep may have higher class and exponent.
+
+The quotient by the central subgroup can still be large. With
+the exact choice of subgroup in Section~\ref{sec:marked},
+Lemma~\ref{lem:core} lets us split off central lines of weight
+$\lambda$ from this quotient until the remaining group has order
+$p^j$ with $j$ bounded. Only two parameters can still be large, the
+number of lines and the dimension of the central subgroup removed.
+We count the extensions in terms of these parameters.
+Expanding the resulting subspace counts gives
+a second index in addition to the length of the intervening group.
+Their sum, with a correction for the identity, determines the
+quadratic loss.
+
+How can an estimate tell us an exact count? Once we have removed
+the terms with smaller quadratic loss, we can distinguish any fixed
+number of successive powers of $p^{-m}$, where $n=3m+O(1)$. Thus
+one sufficiently large admissible index supplies several equations,
+one for each power we choose. Before choosing the index we fix
+a common denominator. We then have an integer which differs from
+a rational function of $p$ by a quantity tending to zero. The
+polynomial part of the rational function has bounded denominators
+at integer arguments, so it must give the integer exactly for all
+large primes in the progression. This recovers linear combinations
+of the coefficients in the expansion. In Section~\ref{sec:recovery} we give
+an explicit nonsingular matrix that separates them. The same
+coefficients count groups
+with a specified multiplicity at \emph{any} length, even when that
+multiplicity is small. Iteration gives Theorem~\ref{thm:histogram}.
+
+Next we vary several multiplicities independently. A commutator
+between generators of weights $\lambda$ and $\mu$ has weight
+$\lambda\mu$ in a central extension of an elementary abelian group.
+When two such products coincide, their contributions enter the same
+extension space. At first we take distinct positive multiplicities,
+so that each multiplicity identifies a position in the list of
+labels. Interpolation then lets us take repeated multiplicities
+and even zeros. Thus a label absent from the generators can still
+specify a product. Theorem~\ref{thm:products} gives admissibility of
+the mass summed over lists with prescribed product coincidences
+and prescribed dimensions of the corresponding spaces.
+In Section~\ref{sec:incidence} we arrange for one of these dimensions
+to be one or zero according as a point lies on a line or off it.
+This gives admissibility for counts of labelled configurations
+in the projective plane with prescribed incidences and nonincidences.
+Finally we construct a configuration in which
+one incidence says $z^3=2$. The Chebotarev density theorem rules out
+admissibility of the number of roots on every progression in question.

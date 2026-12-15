@@ -1,0 +1,503 @@
+\section{Points and lines from commutators}\label{sec:incidence}
+
+Let $X$ have dimension three over $k=\F_p$, with $p$ odd. A linear
+surjection $\beta_i\colon X\to D_i$ gives a subspace
+\[
+                  W_i=\im(\beta_i^*\colon D_i^*\to X^*).
+\]
+According as $\dim D_i$ is one or two, this is a point or a line
+of $\mathbb P(X^*)$. A point $W_i$ lies on a line $W_j$ precisely
+when a nonzero linear form on $X$ factors through both $\beta_i$
+and $\beta_j$. We shall realize the $\beta_i$ as commutators.
+The forms that factor through both maps will then describe an
+eigenspace in $E(G)$.
+
+\begin{prop}\label{prop:incidence}
+Suppose $a_n$ is admissible for infinitely many $n$. Fix a list of
+point and line labels and prescribe incidence or nonincidence for
+any selection of point--line pairs.
+The number of labelled configurations in $\mathbb P^2(k)$ satisfying
+these conditions is admissible. Different labels may represent the
+same point or the same line.
+\end{prop}
+
+It suffices to treat prescriptions with at least one required
+incidence. Indeed, we may add a new point and a new line and
+require only that the new point lie on the new line. This
+multiplies the count by $(p^2+p+1)(p+1)$, the number of such
+pairs. We assume henceforth that one incidence is required.
+
+\subsection{Choosing the weights}
+
+Number the labels from $1$ to $h$, and take $c_i=1$ for a point and
+$c_i=2$ for a line. We shall apply Theorem~\ref{thm:products} in length
+\[
+                        n=3+h+\sum_i c_i .
+\]
+We need to distinguish weights of degree three, although the theorem
+only compares products of two entries of $\Lambda$. For this purpose
+we include entries of shifted multiplicity zero.
+
+Take one entry $\lambda_w$ for each commutative monomial $w$ of degree
+at most two in $u,v_1,\ldots,v_h$, including the constant monomial.
+Write
+\[
+           a=\lambda_1,\qquad x=\lambda_u,\qquad y_i=\lambda_{v_i}.
+\]
+Prescribe shifted multiplicities $m_a=1$, $m_x=3$, $m_{y_i}=1$ and
+zero everywhere else. Require the exact pattern
+\[
+      \lambda_w\lambda_{w'}=\lambda_s\lambda_{s'}
+                   \quad\Longleftrightarrow\quad ww'=ss'
+\]
+with formal equality on the right. In particular
+$a\lambda_{ww'}=\lambda_w\lambda_{w'}$ whenever $\deg(ww')\le2$.
+Thus, putting $\xi=x/a$ and $\eta_i=y_i/a$, we have
+\[
+                  \lambda_w=a\,w(\xi,\eta_1,\ldots,\eta_h).
+\]
+Evaluation at these ratios separates all monomials of degree at most
+four, since each is a product of two of degree at most two. Conversely
+any such choice of ratios and any $a\in k^\times$ give distinct entries
+with exactly the required pattern.
+
+For the marked group $G$ impose the conditions
+\begin{equation}\label{eq:inc-tests}
+ \begin{aligned}
+    \theta_{\alpha_i}(G)&=3-c_i,
+        &\alpha_i&=x y_i,\\
+    \theta_{\gamma_{ij}}(G)&=
+      \begin{cases}
+       1 &\text{for a required incidence},\\
+       0 &\text{for a required nonincidence},
+      \end{cases}
+        &\gamma_{ij}&=x\lambda_{v_i v_j}=\frac{x y_i y_j}{a}.
+ \end{aligned}
+\end{equation}
+In the second row $i$ is a point and $j$ a line. Unspecified pairs
+impose no condition. Both rows concern products of entries, so under
+the hypothesis of Proposition~\ref{prop:incidence} the mass summed
+over $G$ and the ordered lists $\Lambda$ is admissible. We have
+yet to determine the position of $1\in k^\times$ in $\Lambda$.
+This is where we shall use the nonzero cubic eigenspace supplied
+by one required incidence.
+
+\subsection{The kernel of the top}
+
+Put $D=D(G)$ and $V=G/D$. Subtracting the extra line of weight one
+from the shifted multiplicities gives
+\[
+                  \dim V=3+h,\qquad \ell(D)=\sum_i c_i .
+\]
+We first use the quadratic weights $\alpha_i$ to account for this
+whole length.
+
+\begin{lem}\label{lem:inc-kernel}
+For a marked group of the prescribed length, multiplicities and
+product pattern satisfying the first row of \eqref{eq:inc-tests},
+$D=\Phi(G)$ is central
+elementary abelian. The action of $g$ on $D$ is split with weights
+$\alpha_i$ of multiplicities $c_i$.
+\end{lem}
+
+\begin{proof}
+Consider ordinary inflation $I\colon E(V)\to E(G)$. By
+\eqref{eq:elementary}, with direct pullback on the dual,
+\[
+              E(V)\simeq\bigwedge\nolimits^2(V^*\oplus k_1),
+\]
+where $k_1$ is the extra line of weight one. The multiplicities on
+$V^*\oplus k_1$ are exactly the prescribed $m_b$, wherever the unit
+occurs. In particular the $\alpha_i$-eigenspace in $E(V)$ has
+dimension three, from pairing $x$ with $y_i$. Inflation takes this
+space into the $\alpha_i$-eigenspace in $E(G)$, of dimension $3-c_i$
+by \eqref{eq:eigenspace}. The weights $\alpha_i$ are distinct. Thus
+$\ker I$ contains at least $\sum_i c_i$ independent eigenvectors.
+
+On the other hand there is an equivariant injection
+\begin{equation}\label{eq:inc-restriction}
+       \ker I \longrightarrow
+       \frac{\Hom(D/[G,D]D^p,k)}{\operatorname{res}\Hom(G,k)} .
+\end{equation}
+Indeed, if the inflation of a normalized cocycle on $V$ is
+$\partial f$, then
+\[
+           f(sd)=f(s)+f(d)=f(ds)\qquad(s\in G,\ d\in D).
+\]
+So $f|_D$ is a homomorphism invariant under conjugation by $G$.
+Changing $f$ adds the restriction of a homomorphism, and changing
+the cocycle by a coboundary allows us to change $f$ by a function
+pulled back from $V$. Thus restriction defines the displayed linear
+map and commutes with pullback by $g$. If its value is zero, subtract
+a homomorphism to make $f$ zero on $D$. It then descends to $V$,
+where the original cocycle is consequently a coboundary.
+
+The target in \eqref{eq:inc-restriction} has dimension at most
+$\ell(D)=\sum_i c_i$. Equality forces $[G,D]D^p=1$ and every
+homomorphism $G\to k$ to vanish on $D$. The latter condition gives
+$D\le\Phi(G)$ by linear separation on $G/\Phi(G)$, and the opposite
+inclusion always holds. The target is now $D^*$, with a basis of
+images of the eigenvectors just found. The transpose action has the
+same weights and multiplicities as the original action.
+\end{proof}
+
+We also need to know which eigenvectors can occur in $E(G)$ outside
+the image of ordinary inflation $I\colon E(V)\to E(G)$. Whenever $D=\Phi(G)$ is central elementary
+abelian, there is an equivariant injection
+\begin{equation}\label{eq:inc-quotient}
+        E(G)/\im I\longrightarrow (D^*\otimes V^*)\oplus D^* .
+\end{equation}
+For a central extension of $G$ by $k$, send $d\in D$ and $s\in G$
+to the commutator $[\widetilde d,\widetilde s]$ of lifts. It lies
+in the central kernel, is independent of the lifts and is a
+homomorphism in each variable. In the second variable it therefore
+kills $D=\Phi(G)$. This gives the first component of
+\eqref{eq:inc-quotient} and also shows that the preimage of $D$ is
+abelian. Hence $d\mapsto\widetilde d^p$ gives a well-defined linear
+form on $D$, the second component.
+
+Both components are linear in the extension class and commute with
+pullback. Indeed on a cocycle $z$ they are $z(d,s)-z(s,d)$ and
+$\sum_{r=0}^{p-1}z(d^r,d)$. They vanish on inflated classes. If
+they both vanish, the preimage of $D$ is central elementary abelian.
+Choose a vector space section over $D$ and quotient by its image.
+This gives an extension of $V$ whose pullback to $G$ recovers the
+given extension. Here the classes are ordinary, so the section
+need not respect $g$.
+
+\subhead{Locating the unit.}
+Choose a required incidence $(i,j)$. By \eqref{eq:inc-tests} there
+is a nonzero eigenvector of weight $\gamma_{ij}$ in $E(G)$. Divide
+all weights under consideration by $a^2$. The weights of $E(V)$
+and of $D^*$ then have degree at most two in the ratios, whereas
+$\gamma_{ij}/a^2=\xi\eta_i\eta_j$ has degree three. Since $E(V)$ is
+split, the eigenvector must have nonzero image in $D^*\otimes V^*$
+in \eqref{eq:inc-quotient}. Hence
+\[
+              \xi\eta_i\eta_j=\xi\eta_l\,a w
+              \qquad\text{for some }w\in\{1,\xi,\eta_1,\ldots,\eta_h\}.
+\]
+If $a\ne1$, the unit must be $x$ or one of the $y_t$, since $m_1>0$.
+Then $a^{-1}$ is one of the ratios $\xi,\eta_t$. Multiplying the
+last equality by $a^{-1}$ equates a monomial of degree four with
+one of degree at most three. This proves $a=1$.
+
+\subsection{The groups in coordinates}
+
+We can now write
+\[
+        V=X\oplus\bigoplus_i k e_i,\qquad D=\bigoplus_i D_i,
+\]
+where $X$ has dimension three and weight $x$, the $e_i$ have
+weights $y_i$, and $D_i$ has dimension $c_i$ and weight $xy_i$.
+We can now describe the marked extensions of $V$ by $D$ using
+the same spaces as in Proposition~\ref{prop:exact}. Write
+$(r,t)\in X\oplus k^h$ for a vector in $V$. For each $i$ we have
+$e_{\alpha_i}(V)=0$, since $\alpha_i=xy_i$ is distinct from every
+weight of $V$. Hence \eqref{eq:eigenspace} gives
+$\dim H_{\alpha_i}(V)=3$. There is an isomorphism
+\[
+ X^*\longrightarrow H_{\alpha_i}(V),\qquad
+ f\longmapsto [(z_f,0)],\qquad
+ z_f((r,t),(r',t'))=f(r)t'_i .
+\]
+Indeed $z_f$ is bilinear and has weight $\alpha_i$ under direct
+pullback, so it satisfies \eqref{eq:lift} with zero correction.
+Coboundaries on $V$ are symmetric, and the skew difference of
+$z_f$ on $(r,e_i)$ recovers $f(r)$. This proves injectivity.
+
+Choose a basis in each $D_i$. The $c_i$ coordinates of the extension
+at weight $\alpha_i$ now give $c_i$ forms on $X$, the components
+of a map $\beta_i\colon X\to D_i$. By the independence criterion
+in the proof of Proposition~\ref{prop:exact}, the kernel lies in
+$D(G)$ precisely when every $\beta_i$ is onto. In that case the
+kernel equals $D(G)$, since the quotient $V$ is split elementary
+abelian. Taking the representatives $(z_f,0)$ in every coordinate
+therefore gives a diagonal mark and the law
+\begin{equation}\label{eq:inc-group}
+ (r,t,z)(r',t',z')=
+  \bigl(r+r',t+t',(z_i+z'_i+\beta_i(r)t'_i)_i\bigr).
+\end{equation}
+Conversely every list of surjections gives such a marked extension.
+Its commutators $[r,e_i]=\beta_i(r)$ generate $D$, and it has
+exponent $p$ since $p$ divides $\binom p2$. We check that the
+first row of \eqref{eq:inc-tests} holds for every such extension.
+
+At weight $\alpha_i$ inflation kills the $c_i$ independent classes
+on $V$ given by
+\[
+             ((r,t),(r',t'))\longmapsto f(\beta_i(r))t'_i,
+\]
+where $f$ runs through a basis of $D_i^*$. They are independent by their commutator forms on $X\times k e_i$
+and surjectivity of $\beta_i$. Their inflations are the coboundaries
+of $(r,t,z)\mapsto f(z_i)$. By \eqref{eq:inc-restriction} these
+account for the entire kernel as $i$ varies. Thus the image of
+inflation has dimension $3-c_i$ at $\alpha_i$.
+
+There can be no further eigenvectors at this weight. In
+\eqref{eq:inc-quotient} all weights of $D^*\otimes V^*$ have degree
+three. The power component vanishes on every class. Indeed in any
+central extension $L$ of this group by $k$, Lemma~\ref{lem:derived}
+gives that $L'$ has exponent dividing $p$. Since $L'$ maps onto
+$G'=D$ and the kernel is central of order $p$, every lift of an
+element of $D$ has $p$th power one. This proves the first row.
+
+\subsection{The cubic weights}
+
+\begin{lem}\label{lem:inc-cubic}
+Let the $\beta_l$ be surjective and use the weights above with
+$a=1$ and with all monomials of degree at most four separated.
+For the marked group \eqref{eq:inc-group} and $i\ne j$ we have
+\[
+                 \theta_{xy_i y_j}(G)=\dim(W_i\cap W_j),
+              \qquad W_l=\im\beta_l^*\le X^* .
+\]
+\end{lem}
+
+\begin{proof}
+At weight $xy_i y_j$ neither $E(V)$ nor $D^*$ contributes.
+In $D^*\otimes V^*$ the only possible terms are a form
+$f_i\in D_i^*$ evaluated against $e_j$ and a form $f_j\in D_j^*$
+evaluated against $e_i$. Thus \eqref{eq:inc-quotient} identifies
+the eigenspace with a subspace of the space of pairs $(f_i,f_j)$.
+
+The two forms satisfy
+\begin{equation}\label{eq:inc-compat}
+                          f_i\beta_i=f_j\beta_j .
+\end{equation}
+Indeed take lifts $R,B,C$ of $r,e_i,e_j$ in the scalar extension.
+Since $[B,C]$ is central, $[R,BC]=[R,CB]$. Expand the left side as
+\[
+                 [R,B]\,[B,[R,C]]\,[R,C]
+\]
+and the right side by interchanging $B,C$. The middle factors are
+central and the other two commute since they lie over $D$. Cancelling
+and taking inverses gives
+$[[R,B],C]=[[R,C],B]$, which is \eqref{eq:inc-compat} at $r$.
+
+Conversely put $f=f_i\beta_i=f_j\beta_j$. The required commutators
+suggest the first two terms of the following cocycle on $G$,
+\[
+ \omega\bigl((r,t,z),(r',t',z')\bigr)
+      = f_i(z_i)t'_j+f_j(z_j)t'_i+f(r)t'_i t'_j .
+\]
+To see the role of the last term, take three inputs $s,s',s''$.
+The contribution of the first two terms to
+\[
+       \omega(s,s')+\omega(ss',s'')-\omega(s',s'')-\omega(s,s's'')
+\]
+is $f(r)(t'_i t''_j+t'_j t''_i)$ by \eqref{eq:inc-group}.
+The last term cancels it. The cocycle is normalized and has weight
+$xy_i y_j$ under direct pullback. Taking its skew differences on
+$D_i\times k e_j$ and $D_j\times k e_i$ recovers $f_i$ and $f_j$.
+Thus every pair satisfying \eqref{eq:inc-compat} occurs. Since the
+$\beta_l$ are onto, sending a pair to its common linear form identifies
+this space of pairs with $W_i\cap W_j$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:incidence}]
+Write $C(p)$ for the number of labelled configurations in the
+proposition. The intersection of a one-dimensional and a two-dimensional
+subspace has dimension one precisely when the first lies in the second,
+and zero otherwise. By Lemma~\ref{lem:inc-cubic} the second row of
+\eqref{eq:inc-tests} thus imposes exactly the required conditions on
+the $W_i$. We first count at a fixed list $\Lambda$ with $a=1$.
+
+Apply the count in the proof of Proposition~\ref{prop:exact}
+with quotient $V$ and kernel $D$. We may restrict to the prescribed
+incidences and nonincidences, since changes of basis on $X$ act on
+all the $W_i$ together, and changes on $k e_i$ and $D_i$ leave
+$W_i$ unchanged. Each configuration gives $\prod_i G_{c_i}$
+lists of forms, one ordered basis for each $W_i$. These factors
+cancel the changes of basis on the kernel. There are no nontrivial
+shears, since $e_{\alpha_i}(V)=0$ for all $i$, and the subgroup
+$D(G)$ is determined by the marked group. The mass at this list
+is therefore
+\[
+                   w(V)C(p)=\frac{C(p)}{G_3(p-1)^h}.
+\]
+Here $\Aut(V,g)=\GL(X)\times(k^\times)^h$. The labels remain
+ordered even when some of the subspaces coincide.
+
+Let $N_h(p)$ count the choices of the $h+1$ ratios separating
+monomials through degree four. Since $a=1$, the ratios determine
+the list by $\lambda_w=w(\xi,\eta_1,\ldots,\eta_h)$. The full mass is
+\begin{equation}\label{eq:inc-mass}
+                    \frac{N_h(p)\,C(p)}{G_3\,(p-1)^h}.
+\end{equation}
+To count $N_h(p)$, exclude the finitely many equalities between
+distinct monomials by inclusion--exclusion. Each intersection of
+these conditions is a system of monomial equations in the cyclic
+group $k^\times$. If the exponent matrix has rank $s$ with nonzero
+Smith invariants $d_1,\ldots,d_s$, the number of solutions is
+\[
+               (p-1)^{h+1-s}\prod_{l=1}^s\gcd(d_l,p-1).
+\]
+Indeed, in powers of a generator the equations become homogeneous
+linear congruences modulo $p-1$. Thus $N_h$ is polynomial on residue
+classes. Each single forbidden equality has rank one and removes
+only $O((p-1)^h)$ choices, so $N_h(p)>0$ for all sufficiently large
+$p$. Dividing \eqref{eq:inc-mass} by its nonzero admissible factor
+proves the proposition.
+\end{proof}
+
+\section{Constructing a cube}\label{sec:cubic}
+
+A line through the origin of slope $z$ multiplies abscissae by $z$.
+Intersect it with the vertical through $(z,0)$, transfer the resulting
+height to the horizontal axis and repeat. We will prescribe just
+enough incidences to carry out these two multiplications and compare
+the final height with $2$.
+
+Use four points $O,U,V,W$. A name such as $OU$ denotes a line
+required to contain the two named points. Require each of the lines
+\[
+                         OU,\quad VW,\quad OV,\quad UW
+\]
+to exclude both remaining points. The four points have distinct
+incidences with these lines, and every triple contains a pair on
+one of the lines with the third point off it. Thus they form an
+ordered projective frame. Take coordinates in which
+\[
+                 O=(0,0),\quad U=(1,0),\quad V=(0,1),\quad W=(1,1).
+\]
+
+Prescribe the intersections
+\[
+               A=OU\cap VW,\qquad B=OV\cap UW,\qquad D=AB\cap UV.
+\]
+Thus $AB$ is the line at infinity, with $A,B,D$ the horizontal,
+vertical and slope $-1$ directions respectively. Take $X$ on $OU$
+and off $AB$, so that $X=(z,0)$ for some $z\in k$. For the remaining
+points impose the incidences in the middle column below. The last
+column gives the forced coordinates. The drawing shows the affine
+part over the reals with $z=\sqrt[3]{2}$.
+
+\begin{center}
+\begin{minipage}[c]{.45\linewidth}
+\centering
+\begin{tikzpicture}[x=32mm,y=32mm,font=\small,inner sep=2pt,
+                     line cap=round,line join=round]
+ \coordinate (O) at (0,0);
+ \coordinate (U) at (1,0);
+ \coordinate (V) at (0,1);
+ \coordinate (W) at (1,1);
+ \coordinate (C) at (0,2);
+ \coordinate (X) at (1.259921,0);
+ \coordinate (Y) at (0,1.259921);
+ \coordinate (Q) at (1,1.259921);
+ \coordinate (R) at (1.259921,1.587401);
+ \coordinate (S) at (0,1.587401);
+ \coordinate (P) at (1.587401,0);
+ \coordinate (Z) at (1.587401,2);
+ \draw[ink!50] (V)--(W)--(C) (V)--(U);
+ \draw[ink!75] (X)--(Y) (S)--(P);
+ \draw[ink!75,dashed] (U)--(Q)--(Y) (X)--(R)--(S) (P)--(Z);
+ \draw[ink,line width=.65pt] (P)--(O)--(C)--(Z);
+ \draw[teal,line width=1.1pt] (O)--(Z);
+ \foreach \pt in {U,X,P} \node[below] at (\pt) {$\pt$};
+ \foreach \pt in {V,Y,S,C} \node[left] at (\pt) {$\pt$};
+ \node[below left] at (O) {$O$};
+ \node[below right] at (W) {$W$};
+ \node[above left] at (Q) {$Q$};
+ \node[above left] at (R) {$R$};
+ \node[right] at (Z) {$Z$};
+ \foreach \pt in {U,V,W,C,X,Y,S,P} \fill[ink] (\pt) circle (1.2pt);
+ \foreach \pt in {O,Q,R,Z} \fill[teal] (\pt) circle (1.7pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\linewidth}
+\centering
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\emph{Point} & \emph{Intersection} & \emph{Coordinates}\\
+\midrule
+$C$ & $WD\cap OV$ & $(0,2)$\\
+$Y$ & $XD\cap OV$ & $(0,z)$\\
+$Q$ & $YA\cap UW$ & $(1,z)$\\
+$R$ & $OQ\cap XB$ & $(z,z^2)$\\
+$S$ & $RA\cap OV$ & $(0,z^2)$\\
+$P$ & $SD\cap OU$ & $(z^2,0)$\\
+$Z$ & $PB\cap OQ$ & $(z^2,z^3)$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+Indeed $WD$ has equation $x+y=2$ and $XD$ has equation $x+y=z$.
+The horizontal through $Y$ therefore gives $Q=(1,z)$, so $OQ$ has
+equation $y=zx$. Reading its height at $x=z$ gives $R$. The
+horizontal through $R$ and the line of slope $-1$ through $S$ give
+$P$. The height on $OQ$ at this new abscissa is $z^3$.
+
+All these joins and intersections are unique for every $z\in k$.
+After the frame and the three directions are fixed, each new join
+is between a finite point and a direction, apart from $OQ$, where
+the abscissae are $0$ and $1$. In particular $OQ$ is never vertical,
+and the two lines in every intersection in the table have different
+directions. Coincidences between other labels cause no ambiguity.
+Finally require
+\[
+                              Z\in CA .
+\]
+The line $CA$ is horizontal at height $2$. Thus the last incidence
+holds exactly when $z^3=2$.
+
+The projective linear group acts simply transitively on ordered
+frames. Indeed, representatives of the first three points form a
+basis, and the fourth has all coordinates nonzero in that basis.
+Rescale the basis so that its sum represents the fourth point.
+This fixes the three representatives up to a common scalar.
+Consequently the number of configurations is
+\[
+                  C(p)=|\operatorname{PGL}_3(k)|\,R(p),\qquad
+                  R(p)=\#\{z\in k\mid z^3=2\}.
+\]
+We used fifteen points and fifteen lines. The marked groups in
+\eqref{eq:inc-mass} therefore have length $3+30+15+30=78$, and
+$|\operatorname{PGL}_3(k)|=G_3/(p-1)$ makes their mass, summed
+over the prescribed labels,
+\begin{equation}\label{eq:cubic-mass}
+                        \frac{N_{30}(p)}{(p-1)^{31}}\,R(p).
+\end{equation}
+The length $78$ concerns this auxiliary mass. Theorem~\ref{thm:products}
+recovers it using the full counts at other lengths.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If infinitely many $a_n$ were admissible, Theorem~\ref{thm:products}
+would make the mass in \eqref{eq:cubic-mass} admissible. We show
+that on every progression $p\equiv1\pmod M$ this mass vanishes
+infinitely often and is positive infinitely often. For a related argument with a different cubic, see \cite[Proposition~2.1]{dSL}.
+
+Fix $M\ge1$, take a primitive $3M$th root of unity $\zeta_{3M}$
+and put $K=\Q(\zeta_{3M})$ and $L=K(\sqrt[3]{2})$, taking the
+real cube root. The field
+$\Q(\sqrt[3]{2})$ is not normal over $\Q$, since $X^3-2$ is
+Eisenstein at $2$ and the other two roots are nonreal. It cannot
+be contained in the abelian extension $K/\Q$. As $K$ contains
+the cube roots of unity, $X^3-2$ has no root in $K$ and
+$[L:K]=3$. Both $K$ and $L$ are Galois over $\Q$.
+
+Discard the ramified primes and those dividing $6M$. A prime
+splits completely in $K$ exactly when $p\equiv1\pmod{3M}$.
+For such a prime, Frobenius fixes the cube roots of unity.
+It therefore fixes either all three roots of $X^3-2$ or none.
+Their reductions are distinct since the discriminant is $-108$.
+Arithmetic Frobenius acts by $p$th powers on reduction, so
+$R(p)=3$ if $p$ splits completely in $L$ and $R(p)=0$ otherwise.
+By the Chebotarev density theorem \cite{Cheb}, the primes splitting completely in
+$K$ and in $L$ have densities $1/[K:\Q]$ and $1/[L:\Q]$,
+respectively. The second set is contained in the first and has
+strictly smaller positive density. Both alternatives thus occur
+infinitely often on $p\equiv1\pmod M$. As $N_{30}(p)$ is eventually
+positive, the mass vanishes in one case and is positive in the
+other. No rational function can have this behaviour, since its
+numerator would have infinitely many roots and hence be zero.
+
+Only finitely many $a_n$ are therefore admissible. For every larger
+$n$ and every $M\ge1$, each rational function disagrees with $a_n(p)$
+at arbitrarily large primes $p\equiv1\pmod M$ where it is defined.
+A PORC formula would give an admissible function by taking the
+branch containing $1$.
+\end{proof}

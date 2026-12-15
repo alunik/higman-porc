@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=30mm,top=29mm,bottom=29mm,headheight=16pt,headsep=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,booktabs,enumitem}
+\definecolor{teal}{HTML}{125B60}
+\definecolor{ink}{HTML}{21394C}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdfauthor={Nilradical},linktoc=all,bookmarksdepth=2,
+pdfsubject={Enumeration of finite p-groups and the PORC conjecture},
+pdftitle={Counting groups of prime-power order}]{hyperref}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.2em}}
+\renewcommand*\@dotsep{5.5}
+\makeatother
+\newcommand{\contentsbreak}{\addtocontents{toc}{\protect\addvspace{8pt}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Higman's PORC conjecture}}
+\fancyhead[R]{\small\color{teal}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headrulewidth}{.25pt}
+\titleformat{\section}{\large\color{ink}\normalfont\Large}{\color{teal}\thesection}{.72em}{}
+\titleformat{\subsection}{\color{teal}\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\newtheoremstyle{paper}{8pt plus 2pt minus 2pt}{8pt plus 2pt minus 2pt}
+{\itshape}{}{\normalfont\scshape\color{teal}}{.}{.55em}{\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\ (#3)}}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\subhead}[1]{\par\smallskip\noindent{\color{teal}\itshape #1}\enspace}
+\setlist{nosep,leftmargin=1.7em}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\clubpenalty=6000
+\widowpenalty=6000
+\raggedbottom
+\linespread{1.045}
+\usepackage{tikz}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\supp}{supp}
+\begin{document}
+\input{opening}
+\input{methodology}
+\contentsbreak
+\input{extensions}
+\input{sparse}
+\input{central}
+\contentsbreak
+\input{single}
+\input{products}
+\contentsbreak
+\input{incidence}
+\input{approximation}
+\input{close}
+\input{references}
+\end{document}

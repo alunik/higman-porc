@@ -1,0 +1,10 @@
+*.aux
+*.out
+*.toc
+paper/main.log
+paper/main.pdf
+.DS_Store
+.lake/
+__pycache__/
+*.olean
+*.jsonl
