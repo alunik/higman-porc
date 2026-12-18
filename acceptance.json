@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "result_id": "higman-porc",
+  "decision": "accepted",
+  "gate": "Human statement acceptance",
+  "confirmed_on": "2026-12-18",
+  "confirmation": "The project owner confirmed that the main result passed the human statement acceptance gate.",
+  "source": {
+    "repository": "https://github.com/alunik/higman-porc",
+    "revision": "e44c6138fd6a72110a19563915f45a377f428398",
+    "tag": "v1.0",
+    "paper": "Higman-PORC.pdf",
+    "paper_sha256": "bd846849753d88eec5bf3cdf30af5c42958cd7c8cba1669125f38020478eb9a1",
+    "lean_archive": "higman-porc-lean.zip",
+    "lean_archive_sha256": "5f4f5c1e0bc566df9b76d2439efb283144152fa309705f7cba5dc0ea92f37e64"
+  },
+  "main_statement": "Porc.disproof",
+  "scope": "The formal statement of the disproof of Higman’s PORC conjecture passed human review. It concerns the number of groups of order pⁿ up to isomorphism as the prime p varies.",
+  "limits": "This decision concerns the correspondence between the main Lean statement and Higman’s question. Technical proof checks, peer review of the manuscript and priority are separate matters."
+}

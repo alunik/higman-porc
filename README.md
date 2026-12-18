@@ -8,6 +8,8 @@ For each prime $p$, let $a_n(p)$ count the groups of order $p^n$ up to isomorphi
 
 We prove that only finitely many $n$ admit such formulas. For all sufficiently large $n$, even a rational function over $\mathbb Q$ gives the wrong count at infinitely many primes $p\equiv1\bmod M$, for every positive $M$. The proof gives no numerical cutoff or individual counterexample.
 
+The disproof of Higman’s PORC conjecture passed the [human statement acceptance gate](acceptance.json). The decision was confirmed on 18 December 2026.
+
 How well can a polynomial approximate the count?
 
 For each $n$, take the infimum $E_n$ of all real $t$ such that $a_n(p)=P(p)+O(p^t)$ on primes $p\equiv1\bmod M$. Both $P\in\mathbb Q[X]$ and $M$ can depend on $n$ and $t$. For all sufficiently large $n$, Theorem 25 gives
